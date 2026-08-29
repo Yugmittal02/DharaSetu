@@ -1,38 +1,74 @@
-# DharaSetu
+# DharaSetu (धारासेतु) — "Zameen Se Samriddhi Tak"
 
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+> **Rural-First Digital Agriculture Access & Interoperability Layer**
+> Founded in Bharatpur, Rajasthan | Founder: Yug Mittal
 
-## Getting Started
+DharaSetu is an enterprise-ready, rural-first digital agriculture platform designed to connect digital agricultural infrastructure (Agristack) with farmers at the last mile through a trusted network of CSC/VLE operators and village centers.
 
-First, run the development server:
+---
+
+## 🌟 Key Platform Features
+
+### 1. Current Operational Services (`LIVE`)
+- **Verified Kisan ID**: Digital farmer profile creation linked with land record ground parameters and VLE/Sarpanch witness sign-off.
+- **Input Demand Aggregation**: Village-wise pre-season seed and fertilizer demand collection for FPO bulk procurement.
+- **Crop & Scheme Advisory**: Automated scheme eligibility checks (PM-KISAN, PMFBY, KCC) and seasonal agricultural advisory.
+
+### 2. Rural-First Resilient Architecture
+- **Offline-First Synchronization**: Encrypted local queueing with AES-256 standards, enabling zero-connectivity farmer onboarding with automated sync upon network restoration.
+- **Consent-Driven Governance**: Purpose-specific data access controls with full cryptographic audit logging and dynamic token revocation.
+- **Assisted Access Distribution**: Village Panchayat level CSC/VLE operator network with built-in wallet management, commission tracking, and receipt printing.
+
+### 3. Future Roadmap (`PLANNED / TARGET`)
+- **Phase 1 (Active Pilot)**: 10,000 Farmer Onboarding Target in Bharatpur, Rajasthan.
+- **Phase 2 (Expansion)**: Financial Credit (KCC Loan Facilitation), PMFBY Crop Insurance, and FPO Market Linkage.
+- **Phase 3 & 4 (Scale)**: Multi-district deployment across Eastern Rajasthan and statewide digital public infrastructure interoperability.
+
+---
+
+## 🛠️ Technology Stack & Architecture
+
+- **Framework**: Next.js 16.2.9 (App Router)
+- **UI Engine**: React 19.2.4 & Vanilla CSS Design Tokens
+- **Language**: TypeScript 5
+- **Database**: MongoDB Atlas via Mongoose
+- **Authentication**: JWT & Bcrypt PIN Authentication
+- **Typography**: Plus Jakarta Sans & Inter (Google Fonts)
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+- Node.js 20+
+- npm / yarn / pnpm
+
+### Installation & Development
 
 ```bash
+# Install dependencies
+npm install
+
+# Run local development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+
+# Run production build validation
+npm run build
+
+# Start production server
+npm run start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) to view the DharaSetu platform.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🛡️ Data Governance & Truthfulness Standard
 
-## Learn More
+DharaSetu explicitly distinguishes operational platform features (`LIVE`) from planned or proposed government integrations (`PROPOSED / DESIGNED FOR`). No fabricated API connections, fake numbers, or misleading certifications are presented.
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 📄 License & Attribution
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+© 2026 DharaSetu. All rights reserved. Designed & Built in Bharatpur, Rajasthan.
