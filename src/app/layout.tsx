@@ -1,8 +1,28 @@
 import type { Metadata, Viewport } from "next";
+import { Manrope, Inter, Noto_Sans_Devanagari } from "next/font/google";
+import PublicMotionProvider from "@/components/motion/PublicMotionProvider";
 import "./globals.css";
 
+const manrope = Manrope({
+  subsets: ["latin"],
+  variable: "--font-manrope",
+  display: "swap",
+});
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const notoDevanagari = Noto_Sans_Devanagari({
+  subsets: ["devanagari", "latin"],
+  variable: "--font-devanagari",
+  display: "swap",
+});
+
 export const viewport: Viewport = {
-  themeColor: "#064E3B",
+  themeColor: "#1B4332",
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
@@ -64,18 +84,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html
+      lang="en"
+      className={`${manrope.variable} ${inter.variable} ${notoDevanagari.variable} scroll-smooth`}
+    >
       <head>
         <link rel="icon" href="/favicon.ico" sizes="any" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap"
-          rel="stylesheet"
-        />
       </head>
       <body>
-        {children}
+        <PublicMotionProvider>{children}</PublicMotionProvider>
       </body>
     </html>
   );

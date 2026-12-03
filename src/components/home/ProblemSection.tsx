@@ -1,90 +1,187 @@
-'use client';
+import Image from 'next/image';
+import {
+  ArrowDown,
+  Compass,
+  FileCheck2,
+  FolderSearch,
+  Wifi,
+} from 'lucide-react';
+import ScrollReveal from './ScrollReveal';
+import problemFarmPhoto from '../../../public/images/problem-rural-farm.jpg';
+
+const CHALLENGES = [
+  {
+    number: '01',
+    title: 'Fragmented Farmer Information',
+    description:
+      'Farmer-related information can be spread across different records and service providers, making access and coordination difficult.',
+    icon: FolderSearch,
+  },
+  {
+    number: '02',
+    title: 'Repeated Documentation and Verification',
+    description:
+      'Farmers may need to provide similar information repeatedly when interacting with different services.',
+    icon: FileCheck2,
+  },
+  {
+    number: '03',
+    title: 'Limited Access to Relevant Services',
+    description:
+      'Accessing agricultural information and relevant services may require additional coordination and local assistance.',
+    icon: Compass,
+  },
+  {
+    number: '04',
+    title: 'Rural Connectivity and Digital Literacy Barriers',
+    description:
+      'Digital services are not equally accessible to every rural user.',
+    icon: Wifi,
+  },
+];
 
 export default function ProblemSection() {
-  const problems = [
-    {
-      icon: '🗂️',
-      title: 'Fragmented Information',
-      description: 'Relevant farmer information can exist across different systems and stakeholders, creating friction during service delivery.',
-      metric: 'Multi-Silo Data',
-    },
-    {
-      icon: '📋',
-      title: 'Repeated Verification',
-      description: 'Farmers can face repeated documentation and verification requirements for every agricultural scheme or service.',
-      metric: 'Redundant Effort',
-    },
-    {
-      icon: '📡',
-      title: 'Connectivity Barriers',
-      description: 'Intermittent internet connectivity in rural panchayats can disrupt real-time digital registration workflows.',
-      metric: 'Rural Edge Reality',
-    },
-    {
-      icon: '🤝',
-      title: 'Digital Literacy',
-      description: 'Many smallholder farmers benefit from assisted access through local operators instead of fully self-service portals.',
-      metric: 'Assisted Access Need',
-    },
-  ];
-
   return (
-    <section id="problem" style={{ padding: 'clamp(44px, 6vw, 88px) 16px', background: '#F8FAFC', borderBottom: '1px solid #E2E8F0' }}>
-      <div className="container-custom">
-        {/* Header */}
-        <div style={{ textAlign: 'center', maxWidth: 760, margin: '0 auto 40px' }}>
-          <div className="section-tag" style={{ marginBottom: 14 }}>
-            <span>⚠️ Last-Mile Challenges</span>
-          </div>
-          <h2 style={{ fontSize: 'clamp(26px, 4vw, 42px)', fontWeight: 900, color: '#0F172A', lineHeight: 1.15, letterSpacing: '-0.02em', marginBottom: 14 }}>
-            Digital Agriculture Needs a Stronger Last Mile
-          </h2>
-          <p style={{ fontSize: 'clamp(14px, 1.6vw, 16px)', color: '#475569', lineHeight: 1.6 }}>
-            Digital infrastructure becomes meaningful only when farmers can access, verify and use it easily in their daily agricultural workflows.
-          </p>
-        </div>
-
-        {/* 4 Cards Grid */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 20 }}>
-          {problems.map((card, i) => (
-            <div
-              key={i}
-              className="card"
-              style={{
-                padding: '24px 20px',
-                borderRadius: 18,
-                background: '#FFFFFF',
-                border: '1px solid #E2E8F0',
-                display: 'flex',
-                flexDirection: 'column',
-                justifyContent: 'space-between',
-                transition: 'all 0.3s ease',
-              }}
-            >
-              <div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
-                  <div style={{ width: 44, height: 44, background: '#FEF3C7', borderRadius: 12, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 20 }}>
-                    {card.icon}
-                  </div>
-                  <span style={{ fontSize: 10, fontWeight: 700, padding: '3px 8px', background: '#F1F5F9', color: '#64748B', borderRadius: 10 }}>
-                    {card.metric}
-                  </span>
-                </div>
-                <h3 style={{ fontSize: 18, fontWeight: 800, color: '#0F172A', marginBottom: 8 }}>
-                  {card.title}
-                </h3>
-                <p style={{ fontSize: 13, color: '#475569', lineHeight: 1.6 }}>
-                  {card.description}
-                </p>
+    <section
+      id="problem"
+      aria-labelledby="problem-heading"
+      className="ds-section ds-section-white"
+      style={{ borderBottom: '1px solid var(--ds-border)' }}
+    >
+      <div className="ds-container">
+        <ScrollReveal>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+            {/* LEFT COLUMN: Editorial Headline + Authentic Rural Photography */}
+            <div className="lg:col-span-5 flex flex-col">
+              <div className="ds-eyebrow mb-4 self-start">
+                <span>Problem &amp; Opportunity</span>
               </div>
 
-              <div style={{ marginTop: 20, paddingTop: 14, borderTop: '1px solid #F1F5F9', display: 'flex', alignItems: 'center', gap: 6, fontSize: 12, fontWeight: 700, color: '#064E3B' }}>
-                <span>Solved by DharaSetu Access Layer</span>
-                <span>→</span>
+              <h2
+                id="problem-heading"
+                className="ds-h1 mb-4"
+                style={{ color: 'var(--ds-charcoal)' }}
+              >
+                Agriculture Has Changed.{' '}
+                <span style={{ color: 'var(--ds-forest)' }}>
+                  Access Should Too.
+                </span>
+              </h2>
+
+              <hr className="ds-divider-gold mb-5" />
+
+              <p
+                className="ds-body mb-7"
+                style={{ color: 'var(--ds-charcoal-muted)' }}
+              >
+                Digital agricultural systems work best when farmers can navigate
+                them without repeated paperwork, travel, or technical hurdles.
+              </p>
+
+              <figure className="ds-media-frame relative aspect-[4/3] w-full">
+                <Image
+                  src={problemFarmPhoto}
+                  alt="Indian farmer standing beside green wheat and blooming mustard fields along a village path in Rajasthan holding folded records"
+                  fill
+                  placeholder="blur"
+                  sizes="(max-width: 1023px) 100vw, 40vw"
+                  className="ds-media-img object-cover object-center"
+                />
+              </figure>
+              <figcaption
+                className="ds-caption mt-2.5"
+                style={{ color: 'var(--ds-charcoal-subtle)' }}
+              >
+                Bridging field-level agricultural reality with organized local
+                support.
+              </figcaption>
+            </div>
+
+            {/* RIGHT COLUMN: 4 Editorial Challenge Rows */}
+            <div className="lg:col-span-7 flex flex-col">
+              <div
+                className="divide-y"
+                style={{ borderColor: 'var(--ds-border)' }}
+              >
+                {CHALLENGES.map((item, idx) => {
+                  const Icon = item.icon;
+                  return (
+                    <article
+                      key={item.number}
+                      className={`flex items-start gap-4 sm:gap-5 py-6 ${
+                        idx === 0 ? 'lg:pt-2' : ''
+                      }`}
+                      style={{ borderColor: 'var(--ds-border)' }}
+                    >
+                      <div className="flex flex-col items-center gap-2 shrink-0">
+                        <span
+                          className="text-xs font-bold tracking-wider"
+                          style={{
+                            color: 'var(--ds-gold-ink)',
+                            fontFamily: 'var(--ds-font-display)',
+                          }}
+                        >
+                          {item.number}
+                        </span>
+                        <span
+                          className="ds-icon-box ds-icon-box-sage"
+                          aria-hidden="true"
+                        >
+                          <Icon className="h-5 w-5" strokeWidth={1.85} />
+                        </span>
+                      </div>
+
+                      <div className="min-w-0 pt-0.5">
+                        <h3
+                          className="ds-h3 mb-2"
+                          style={{ color: 'var(--ds-charcoal)' }}
+                        >
+                          {item.title}
+                        </h3>
+                        <p
+                          className="ds-body-sm leading-relaxed"
+                          style={{ color: 'var(--ds-charcoal-muted)' }}
+                        >
+                          {item.description}
+                        </p>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+
+              {/* Transition Statement */}
+              <div className="ds-quote-panel mt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <p
+                    className="text-xs font-bold uppercase tracking-wider mb-1"
+                    style={{ color: 'var(--ds-gold-ink)' }}
+                  >
+                    The Opportunity Ahead
+                  </p>
+                  <p
+                    className="text-base sm:text-lg font-extrabold leading-snug"
+                    style={{
+                      color: 'var(--ds-forest)',
+                      fontFamily: 'var(--ds-font-display)',
+                    }}
+                  >
+                    One Connected Access Layer. Multiple Agricultural
+                    Opportunities.
+                  </p>
+                </div>
+
+                <a
+                  href="#solution"
+                  className="ds-btn ds-btn-secondary ds-btn-sm shrink-0"
+                >
+                  <span>Explore Solution</span>
+                  <ArrowDown className="h-4 w-4" aria-hidden="true" />
+                </a>
               </div>
             </div>
-          ))}
-        </div>
+          </div>
+        </ScrollReveal>
       </div>
     </section>
   );

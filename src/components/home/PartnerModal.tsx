@@ -1,163 +1,402 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useCallback, useEffect, useState } from 'react';
+import {
+  AlertCircle,
+  ArrowRight,
+  CheckCircle2,
+  Loader2,
+  MessageSquare,
+  Phone,
+  X,
+} from 'lucide-react';
+
+export const STAKEHOLDER_OPTIONS = [
+  'CSC / VLE Center Operator',
+  'FPO / Farmer Cooperative',
+  'AgriTech Partner',
+  'Financial / Insurance Institution',
+  'Farmer Assistance Request',
+  'Institutional / Ecosystem Inquiry',
+] as const;
+
+export type PartnerModalCategory = (typeof STAKEHOLDER_OPTIONS)[number];
 
 interface PartnerModalProps {
   isOpen: boolean;
   onClose: () => void;
+  defaultCategory?: PartnerModalCategory;
 }
 
-export default function PartnerModal({ isOpen, onClose }: PartnerModalProps) {
-  const [formData, setFormData] = useState({
-    name: '',
-    organization: '',
-    stakeholderType: 'FPO / Cooperative',
-    email: '',
-    phone: '',
-    message: '',
-  });
+const INITIAL_FIELDS = {
+  name: '',
+  organization: '',
+  district: 'Bharatpur, Rajasthan',
+  email: '',
+  phone: '',
+  message: '',
+}
 
-  const [submitted, setSubmitted] = useState(false);
+export default function PartnerModal({
+  isOpen,
+  onClose,
+  defaultCategory,
+}: PartnerModalProps) {
+  const [formData, setFormData] = useState(INITIAL_FIELDS);
+  const [categoryOverride, setCategoryOverride] =
+    useState<PartnerModalCategory | null>(null);
+  const [submitting, setSubmitting] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [submittedId, setSubmittedId] = useState<string | null>(null);
+
+  const activeCategory =
+    categoryOverride ?? defaultCategory ?? STAKEHOLDER_OPTIONS[0];
+
+  const handleResetAndClose = useCallback(() => {
+    setErrorMessage(null);
+    setSubmittedId(null);
+    setCategoryOverride(null);
+    onClose();
+  }, [onClose]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        onClose();
+        handleResetAndClose();
       }
     };
     if (isOpen) {
       window.addEventListener('keydown', handleKeyDown);
     }
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, onClose]);
+  }, [isOpen, handleResetAndClose]);
 
   if (!isOpen) return null;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
-    setTimeout(() => {
-      setSubmitted(false);
-      onClose();
-    }, 2500);
+    if (submitting) return;
+
+    setSubmitting(true);
+    setErrorMessage(null);
+
+    try {
+      const res = await fetch('/api/inquiries', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          ...formData,
+          stakeholderType: activeCategory,
+        }),
+      });
+
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setErrorMessage(
+          data.error ||
+          'Unable to submit your inquiry right now. Please call +91 8619152422 directly.'
+        );
+        return;
+      }
+
+      setSubmittedId(data.inquiryId || 'RECORDED');
+      setFormData(INITIAL_FIELDS);
+      setCategoryOverride(null);
+    } catch {
+      setErrorMessage(
+        'Network error while submitting your request. Please call +91 8619152422 directly.'
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
-    <div className="modal-overlay" onClick={onClose} role="dialog" aria-modal="true" aria-labelledby="partner-modal-title">
-      <div className="modal" onClick={(e) => e.stopPropagation()} style={{ maxWidth: 540 }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
+    <div
+      data-lenis-prevent
+      className="modal-overlay"
+      onClick={handleResetAndClose}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="partner-modal-title"
+    >
+      <div
+        data-lenis-prevent
+        className="modal"
+        onClick={(e) => e.stopPropagation()}
+        style={{
+          maxWidth: 560,
+          border: '1px solid var(--ds-border)',
+        }}
+      >
+        <div className="flex items-start justify-between gap-4 mb-5">
           <div>
-            <h3 id="partner-modal-title" style={{ fontSize: 'clamp(18px, 2.5vw, 22px)', fontWeight: 900, color: '#064E3B' }}>
-              Partner with DharaSetu
+            <div className="ds-eyebrow mb-2">
+              <MessageSquare className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Bharatpur Coordination Desk</span>
+            </div>
+            <h3
+              id="partner-modal-title"
+              className="text-xl sm:text-2xl font-extrabold leading-tight"
+              style={{
+                color: 'var(--ds-charcoal)',
+                fontFamily: 'var(--ds-font-display)',
+              }}
+            >
+              Connect With DharaSetu
             </h3>
-            <p style={{ fontSize: 12, color: '#64748B' }}>
-              Connect with our team for institutional collaboration or pilot evaluation
+            <p
+              className="text-xs sm:text-sm mt-1"
+              style={{ color: 'var(--ds-charcoal-muted)' }}
+            >
+              For center onboarding, FPO collaboration, institutional pilots, or
+              farmer assistance inquiries.
             </p>
           </div>
+
           <button
-            onClick={onClose}
-            style={{ background: 'none', border: 'none', fontSize: 24, cursor: 'pointer', color: '#64748B', minHeight: '44px', minWidth: '44px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+            type="button"
+            onClick={handleResetAndClose}
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl transition-colors hover:bg-[var(--ds-ivory-soft)]"
+            style={{ color: 'var(--ds-charcoal-muted)' }}
             aria-label="Close modal"
           >
-            ✕
+            <X className="h-5 w-5" aria-hidden="true" />
           </button>
         </div>
 
-        {submitted ? (
-          <div style={{ textAlign: 'center', padding: '24px 10px' }}>
-            <div style={{ fontSize: 48, marginBottom: 14 }}>✅</div>
-            <h4 style={{ fontSize: 18, fontWeight: 900, color: '#064E3B', marginBottom: 6 }}>
-              Inquiry Submitted Successfully
-            </h4>
-            <p style={{ fontSize: 13, color: '#475569', lineHeight: 1.6 }}>
-              Thank you for reaching out. Our partnerships team from Bharatpur will review your request and contact you promptly.
-            </p>
+        {submittedId ? (
+          <div className="text-center py-6 px-2 space-y-4">
+            <div
+              className="mx-auto inline-flex h-14 w-14 items-center justify-center rounded-2xl"
+              style={{
+                backgroundColor: 'var(--ds-status-success-bg)',
+                color: 'var(--ds-status-success-text)',
+                border: '1px solid var(--ds-status-success-border)',
+              }}
+            >
+              <CheckCircle2 className="h-7 w-7" aria-hidden="true" />
+            </div>
+
+            <div>
+              <h4
+                className="text-lg font-extrabold mb-1"
+                style={{
+                  color: 'var(--ds-charcoal)',
+                  fontFamily: 'var(--ds-font-display)',
+                }}
+              >
+                Inquiry Recorded Successfully
+              </h4>
+              <p
+                className="text-xs font-bold uppercase tracking-wider mb-3"
+                style={{ color: 'var(--ds-forest)' }}
+              >
+                Reference ID: {submittedId}
+              </p>
+              <p
+                className="text-sm leading-relaxed max-w-md mx-auto"
+                style={{ color: 'var(--ds-charcoal-muted)' }}
+              >
+                Thank you for contacting DharaSetu. Our team in Bharatpur has
+                logged your request and will follow up using your contact
+                details.
+              </p>
+            </div>
+
+            <button
+              type="button"
+              onClick={handleResetAndClose}
+              className="ds-btn ds-btn-primary"
+            >
+              <span>Done</span>
+            </button>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-            <div>
-              <label className="input-label" htmlFor="partner-name">Full Name *</label>
-              <input
-                id="partner-name"
-                required
-                className="input"
-                placeholder="e.g. Ramesh Chandra"
-                value={formData.name}
-                onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-              />
-            </div>
-
-            <div>
-              <label className="input-label" htmlFor="partner-org">Organization / Institution Name *</label>
-              <input
-                id="partner-org"
-                required
-                className="input"
-                placeholder="e.g. Bharatpur Kisan Producer Co."
-                value={formData.organization}
-                onChange={(e) => setFormData({ ...formData, organization: e.target.value })}
-              />
-            </div>
-
-            <div>
-              <label className="input-label" htmlFor="partner-type">Stakeholder Category *</label>
-              <select
-                id="partner-type"
-                className="input"
-                value={formData.stakeholderType}
-                onChange={(e) => setFormData({ ...formData, stakeholderType: e.target.value })}
+          <form onSubmit={handleSubmit} className="space-y-4">
+            {errorMessage && (
+              <div
+                role="alert"
+                className="rounded-xl p-3.5 text-xs sm:text-sm flex items-start gap-2.5"
+                style={{
+                  backgroundColor: 'var(--ds-status-error-bg)',
+                  color: 'var(--ds-status-error-text)',
+                  border: '1px solid var(--ds-status-error-border)',
+                }}
               >
-                <option value="FPO / Cooperative">FPO / Farmer Cooperative</option>
-                <option value="AgriTech Partner">AgriTech Partner</option>
-                <option value="Financial Institution / Bank">Financial Institution / Bank</option>
-                <option value="Government Stakeholder / Evaluator">Government Stakeholder / SIH Evaluator</option>
-                <option value="CSC / VLE Operator">CSC / VLE Operator Network</option>
-              </select>
+                <AlertCircle
+                  className="h-4 w-4 shrink-0 mt-0.5"
+                  aria-hidden="true"
+                />
+                <div className="space-y-1">
+                  <p className="font-medium leading-relaxed">{errorMessage}</p>
+                  <a
+                    href="tel:+918619152422"
+                    className="inline-flex items-center gap-1.5 font-bold underline"
+                    style={{ color: 'var(--ds-status-error-text)' }}
+                  >
+                    <Phone className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Call +91 8619152422</span>
+                  </a>
+                </div>
+              </div>
+            )}
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div className="ds-field">
+                <label className="ds-label-field" htmlFor="partner-name">
+                  Full Name *
+                </label>
+                <input
+                  id="partner-name"
+                  required
+                  className="ds-input"
+                  placeholder="e.g. Ramesh Sharma"
+                  value={formData.name}
+                  onChange={(e) =>
+                    setFormData({ ...formData, name: e.target.value })
+                  }
+                />
+              </div>
+
+              <div className="ds-field">
+                <label className="ds-label-field" htmlFor="partner-type">
+                  Inquiry Category *
+                </label>
+                <select
+                  id="partner-type"
+                  className="ds-select"
+                  value={activeCategory}
+                  onChange={(e) =>
+                    setCategoryOverride(e.target.value as PartnerModalCategory)
+                  }
+                >
+                  {STAKEHOLDER_OPTIONS.map((option) => (
+                    <option key={option} value={option}>
+                      {option}
+                    </option>
+                  ))}
+                </select>
+              </div>
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 12 }}>
-              <div>
-                <label className="input-label" htmlFor="partner-email">Email Address *</label>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div className="ds-field">
+                <label className="ds-label-field" htmlFor="partner-org">
+                  Center, FPO, Village or Organization *
+                </label>
+                <input
+                  id="partner-org"
+                  required
+                  className="ds-input"
+                  placeholder="e.g. Bharatpur Kisan Producer Co."
+                  value={formData.organization}
+                  onChange={(e) =>
+                    setFormData({ ...formData, organization: e.target.value })
+                  }
+                />
+              </div>
+
+              <div className="ds-field">
+                <label className="ds-label-field" htmlFor="partner-district">
+                  District / Region *
+                </label>
+                <input
+                  id="partner-district"
+                  required
+                  className="ds-input"
+                  placeholder="e.g. Bharatpur, Rajasthan"
+                  value={formData.district}
+                  onChange={(e) =>
+                    setFormData({ ...formData, district: e.target.value })
+                  }
+                />
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div className="ds-field">
+                <label className="ds-label-field" htmlFor="partner-email">
+                  Email Address *
+                </label>
                 <input
                   id="partner-email"
                   type="email"
                   required
-                  className="input"
+                  className="ds-input"
                   placeholder="name@organization.com"
                   value={formData.email}
-                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                  onChange={(e) =>
+                    setFormData({ ...formData, email: e.target.value })
+                  }
                 />
               </div>
-              <div>
-                <label className="input-label" htmlFor="partner-phone">Phone Number *</label>
+              <div className="ds-field">
+                <label className="ds-label-field" htmlFor="partner-phone">
+                  Phone Number *
+                </label>
                 <input
                   id="partner-phone"
                   type="tel"
                   required
-                  className="input"
+                  className="ds-input"
                   placeholder="+91 9876543210"
                   value={formData.phone}
-                  onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                  onChange={(e) =>
+                    setFormData({ ...formData, phone: e.target.value })
+                  }
                 />
               </div>
             </div>
 
-            <div>
-              <label className="input-label" htmlFor="partner-msg">Partnership / Pilot Inquiry Details</label>
+            <div className="ds-field">
+              <label className="ds-label-field" htmlFor="partner-msg">
+                Inquiry Details (Optional)
+              </label>
               <textarea
                 id="partner-msg"
                 rows={3}
-                className="input"
-                placeholder="Describe your district, farmer count, or integration requirements..."
+                className="ds-textarea"
+                placeholder="Share your block/village, CSC center details, FPO cluster size, or collaboration interest..."
                 value={formData.message}
-                onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                style={{ resize: 'none', height: 'auto' }}
+                onChange={(e) =>
+                  setFormData({ ...formData, message: e.target.value })
+                }
               />
             </div>
 
-            <button type="submit" className="btn btn-primary" style={{ width: '100%', padding: '14px', fontSize: 14, fontWeight: 800 }}>
-              Submit Partnership Request →
-            </button>
+            <div className="pt-1 flex flex-col sm:flex-row items-center justify-between gap-3">
+              <a
+                href="tel:+918619152422"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold no-underline hover:underline"
+                style={{ color: 'var(--ds-charcoal-muted)' }}
+              >
+                <Phone className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Direct Helpline: +91 8619152422</span>
+              </a>
+
+              <button
+                type="submit"
+                disabled={submitting}
+                aria-busy={submitting}
+                className="ds-btn ds-btn-primary w-full sm:w-auto"
+              >
+                {submitting ? (
+                  <>
+                    <Loader2
+                      className="h-4 w-4 animate-spin"
+                      aria-hidden="true"
+                    />
+                    <span>Submitting...</span>
+                  </>
+                ) : (
+                  <>
+                    <span>Submit Inquiry</span>
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </>
+                )}
+              </button>
+            </div>
           </form>
         )}
       </div>

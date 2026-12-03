@@ -1,97 +1,289 @@
-'use client';
+import Image from 'next/image';
+import {
+  Compass,
+  Eye,
+  Handshake,
+  HeartHandshake,
+  MapPin,
+  ShieldCheck,
+  Smartphone,
+  Target,
+} from 'lucide-react';
+import ScrollReveal from './ScrollReveal';
+import agriculturalPhoto from '../../../public/images/problem-rural-farm.jpg';
+
+const CORE_VALUES = [
+  {
+    title: 'Farmer First',
+    description:
+      'Every workflow begins with practical farmer benefit—keeping access free and understandable at the village level.',
+    icon: HeartHandshake,
+    tintClass: 'ds-icon-box',
+  },
+  {
+    title: 'Trust & Transparency',
+    description:
+      'Explicit farmer consent, clear boundaries, and honest communication around what is operational versus planned.',
+    icon: ShieldCheck,
+    tintClass: 'ds-icon-box ds-icon-box-sage',
+  },
+  {
+    title: 'Accessible Technology',
+    description:
+      'Simple, assisted digital workflows built around rural connectivity constraints rather than assuming smartphone self-service.',
+    icon: Smartphone,
+    tintClass: 'ds-icon-box ds-icon-box-blue',
+  },
+  {
+    title: 'Local Collaboration',
+    description:
+      'Working alongside village service centers, FPOs, and ecosystem partners rather than replacing local human relationships.',
+    icon: Handshake,
+    tintClass: 'ds-icon-box ds-icon-box-gold',
+  },
+];
 
 export default function AboutSection() {
   return (
-    <section id="about" style={{ padding: 'clamp(44px, 6vw, 88px) 16px', background: '#FFFFFF' }}>
-      <div className="container-custom">
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(12, 1fr)', gap: 32, alignItems: 'center' }}>
-          {/* Left Column: Mission & Identity */}
-          <div className="col-span-12 lg:col-span-7" style={{ gridColumn: 'span 12', '@media (min-width: 1024px)': { gridColumn: 'span 7' } } as any}>
-            <div className="section-tag" style={{ marginBottom: 14 }}>
-              <span>🇮🇳 Rural AgriTech / Digital Agriculture</span>
-            </div>
-            <h2 style={{ fontSize: 'clamp(26px, 4vw, 44px)', fontWeight: 900, color: '#064E3B', lineHeight: 1.15, letterSpacing: '-0.02em', marginBottom: 16 }}>
-              About DharaSetu
-            </h2>
-            <p style={{ fontSize: 'clamp(16px, 2vw, 18px)', fontWeight: 700, color: '#D97706', marginBottom: 14 }}>
-              “Zameen Se Samriddhi Tak”
-            </p>
-            <p style={{ fontSize: 'clamp(14px, 1.6vw, 16px)', color: '#475569', lineHeight: 1.65, marginBottom: 20 }}>
-              DharaSetu is building a rural-first digital agriculture platform focused on making agricultural digital infrastructure more accessible, interoperable and trusted at the last mile.
-            </p>
-            <p style={{ fontSize: 14, color: '#475569', lineHeight: 1.65, marginBottom: 24 }}>
-              Founded in Bharatpur, Rajasthan, our mission is to eliminate documentation barriers for smallholder farmers by combining offline-first technology with local CSC/VLE assisted access centers.
-            </p>
-
-            {/* Core Values */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 14 }}>
-              {[
-                { title: 'Last-Mile First', desc: 'Designed specifically for low-connectivity rural panchayats.' },
-                { title: 'Farmer Ownership', desc: 'Purpose-bound consent ensures farmers retain data control.' },
-                { title: 'Interoperable Architecture', desc: 'Modular schemas built for Agristack alignment.' },
-              ].map((v, idx) => (
-                <div key={idx} style={{ background: '#F8FAFC', padding: 16, borderRadius: 14, border: '1px solid #E2E8F0' }}>
-                  <div style={{ fontSize: 13, fontWeight: 800, color: '#064E3B', marginBottom: 4 }}>{v.title}</div>
-                  <div style={{ fontSize: 11, color: '#64748B', lineHeight: 1.5 }}>{v.desc}</div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Right Column: Founder & Origin Card */}
-          <div className="col-span-12 lg:col-span-5" style={{ gridColumn: 'span 12', '@media (min-width: 1024px)': { gridColumn: 'span 5' } } as any}>
-            <div
-              style={{
-                background: 'linear-gradient(135deg, #022C22 0%, #064E3B 100%)',
-                borderRadius: 24,
-                padding: '24px 20px',
-                color: '#FFFFFF',
-                boxShadow: '0 20px 40px rgba(6, 78, 59, 0.25)',
-                border: '1px solid rgba(16, 185, 129, 0.25)',
-              }}
-            >
-              <div style={{ fontSize: 11, fontWeight: 800, color: '#FDE68A', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 16 }}>
-                FOUNDER & ORIGIN
+    <section
+      id="about"
+      aria-labelledby="about-heading"
+      className="ds-section ds-section-white"
+      style={{ borderBottom: '1px solid var(--ds-border)' }}
+    >
+      <div className="ds-container">
+        <ScrollReveal>
+          {/* Asymmetrical Editorial Header + Feature Visual */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center mb-12 lg:mb-14">
+            {/* Left 7 Columns: Headline & Company Introduction */}
+            <div className="lg:col-span-7">
+              <div className="ds-eyebrow mb-4">
+                <Compass className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>About DharaSetu</span>
               </div>
 
-              <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 20 }}>
-                <div
+              <h2
+                id="about-heading"
+                className="ds-h1 mb-4"
+                style={{ color: 'var(--ds-charcoal)' }}
+              >
+                Rooted in Bharatpur.{' '}
+                <span style={{ color: 'var(--ds-forest)' }}>
+                  Built for Rural India.
+                </span>
+              </h2>
+
+              <p
+                className="ds-body-lg mb-5 max-w-2xl"
+                style={{ color: 'var(--ds-charcoal)' }}
+              >
+                DharaSetu is building a connected agricultural access ecosystem
+                that brings farmers, local networks and relevant agricultural
+                services closer through technology and human-centered
+                assistance.
+              </p>
+
+              <hr className="ds-divider-gold mb-5" />
+
+              <div className="space-y-3.5 max-w-2xl">
+                <p
+                  className="ds-body"
+                  style={{ color: 'var(--ds-charcoal-muted)' }}
+                >
+                  Originating in Bharatpur, Rajasthan, DharaSetu addresses a
+                  practical ground reality: digital agricultural tools create
+                  value only when farmers can reach and navigate them without
+                  confusion. Through structured farmer profiles and nearby
+                  assisted centers, rural households gain an organized pathway
+                  to relevant agricultural support.
+                </p>
+                <p
+                  className="ds-body"
+                  style={{ color: 'var(--ds-charcoal-muted)' }}
+                >
+                  Over time, DharaSetu aims to connect local village service
+                  points, Farmer Producer Organizations (FPOs), and external
+                  institutional partners on a transparent, consent-aware rural
+                  infrastructure layer—starting village by village.
+                </p>
+              </div>
+            </div>
+
+            {/* Right 5 Columns: Authentic Agricultural Frame */}
+            <div className="lg:col-span-5">
+              <figure className="ds-media-frame relative aspect-[4/3] w-full">
+                <Image
+                  src={agriculturalPhoto}
+                  alt="Rural Rajasthan agricultural landscape showing active farmland at sunrise in Bharatpur"
+                  fill
+                  placeholder="blur"
+                  sizes="(max-width: 1023px) 100vw, 40vw"
+                  className="ds-media-img object-cover object-center"
+                />
+                <figcaption
+                  className="absolute bottom-3.5 left-3.5 right-3.5 rounded-xl px-4 py-2.5 shadow-md backdrop-blur-md flex items-center justify-between gap-2"
                   style={{
-                    width: 56,
-                    height: 56,
-                    borderRadius: '50%',
-                    background: 'linear-gradient(135deg, #F59E0B, #D97706)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    fontSize: 24,
-                    fontWeight: 900,
-                    color: '#FFFFFF',
-                    boxShadow: '0 4px 12px rgba(245, 158, 11, 0.4)',
-                    flexShrink: 0,
+                    backgroundColor: 'rgba(255, 255, 255, 0.94)',
+                    border: '1px solid var(--ds-border)',
                   }}
                 >
-                  YM
-                </div>
-                <div>
-                  <h3 style={{ fontSize: 20, fontWeight: 900, color: '#FFFFFF' }}>Yug Mittal</h3>
-                  <p style={{ fontSize: 13, color: '#FDE68A', fontWeight: 700 }}>Founder, DharaSetu</p>
-                  <p style={{ fontSize: 11, color: 'rgba(255, 255, 255, 0.7)' }}>Bharatpur, Rajasthan</p>
-                </div>
-              </div>
-
-              <div style={{ background: 'rgba(255,255,255,0.06)', borderRadius: 16, padding: 16, border: '1px solid rgba(255,255,255,0.12)' }}>
-                <div style={{ fontSize: 12, fontStyle: 'italic', color: 'rgba(255, 255, 255, 0.9)', lineHeight: 1.6, marginBottom: 12 }}>
-                  “Digital agricultural infrastructure becomes meaningful only when the last farmer in the last village can access, understand, and benefit from it seamlessly.”
-                </div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 10, color: 'rgba(255,255,255,0.6)', borderTop: '1px solid rgba(255,255,255,0.1)', paddingTop: 8 }}>
-                  <span>Origin: Bharatpur, Rajasthan</span>
-                  <span>Category: Rural AgriTech Layer</span>
-                </div>
-              </div>
+                  <div className="flex items-center gap-2 min-w-0">
+                    <MapPin
+                      className="h-4 w-4 shrink-0"
+                      style={{ color: 'var(--ds-forest)' }}
+                      aria-hidden="true"
+                    />
+                    <span
+                      className="text-xs font-bold truncate"
+                      style={{
+                        color: 'var(--ds-charcoal)',
+                        fontFamily: 'var(--ds-font-display)',
+                      }}
+                    >
+                      Bharatpur, Rajasthan, India
+                    </span>
+                  </div>
+                  <span
+                    className="ds-hindi text-xs font-bold shrink-0"
+                    style={{ color: 'var(--ds-gold-ink)' }}
+                  >
+                    ज़मीन से समृद्धि तक
+                  </span>
+                </figcaption>
+              </figure>
             </div>
           </div>
-        </div>
+
+          {/* Mission & Vision Pair */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10 lg:mb-12">
+            <article
+              className="rounded-2xl p-6 sm:p-7"
+              style={{
+                backgroundColor: 'var(--ds-ivory)',
+                border: '1px solid var(--ds-border)',
+                borderLeft: '4px solid var(--ds-forest)',
+              }}
+            >
+              <div className="flex items-center gap-2.5 mb-3">
+                <span className="ds-icon-box" aria-hidden="true">
+                  <Target className="h-5 w-5" strokeWidth={1.9} />
+                </span>
+                <span
+                  className="text-xs font-extrabold uppercase tracking-wider"
+                  style={{
+                    color: 'var(--ds-forest)',
+                    fontFamily: 'var(--ds-font-display)',
+                  }}
+                >
+                  Our Mission
+                </span>
+              </div>
+              <p
+                className="text-base sm:text-lg font-bold leading-relaxed"
+                style={{
+                  color: 'var(--ds-charcoal)',
+                  fontFamily: 'var(--ds-font-display)',
+                }}
+              >
+                To make relevant agricultural information and services more
+                accessible to farmers through trusted local networks and
+                responsible technology.
+              </p>
+            </article>
+
+            <article
+              className="rounded-2xl p-6 sm:p-7"
+              style={{
+                backgroundColor: 'var(--ds-ivory)',
+                border: '1px solid var(--ds-border)',
+                borderLeft: '4px solid var(--ds-gold)',
+              }}
+            >
+              <div className="flex items-center gap-2.5 mb-3">
+                <span className="ds-icon-box ds-icon-box-gold" aria-hidden="true">
+                  <Eye className="h-5 w-5" strokeWidth={1.9} />
+                </span>
+                <span
+                  className="text-xs font-extrabold uppercase tracking-wider"
+                  style={{
+                    color: 'var(--ds-gold-ink)',
+                    fontFamily: 'var(--ds-font-display)',
+                  }}
+                >
+                  Our Vision
+                </span>
+              </div>
+              <p
+                className="text-base sm:text-lg font-bold leading-relaxed"
+                style={{
+                  color: 'var(--ds-charcoal)',
+                  fontFamily: 'var(--ds-font-display)',
+                }}
+              >
+                To build a connected rural agricultural ecosystem where every
+                farmer can access meaningful opportunities with greater clarity
+                and convenience.
+              </p>
+            </article>
+          </div>
+
+          {/* Four Core Values */}
+          <div>
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-5">
+              <h3
+                className="text-sm font-extrabold uppercase tracking-wider"
+                style={{
+                  color: 'var(--ds-charcoal-subtle)',
+                  fontFamily: 'var(--ds-font-display)',
+                }}
+              >
+                Guiding Operating Values
+              </h3>
+              <span
+                className="text-xs font-medium"
+                style={{ color: 'var(--ds-charcoal-subtle)' }}
+              >
+                Free for Farmers • No Product Sales • No Direct Lending
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              {CORE_VALUES.map((value) => {
+                const Icon = value.icon;
+                return (
+                  <article
+                    key={value.title}
+                    className="ds-card-feature p-5 flex flex-col justify-between"
+                  >
+                    <div>
+                      <span
+                        className={`${value.tintClass} mb-4`}
+                        aria-hidden="true"
+                      >
+                        <Icon className="h-5 w-5" strokeWidth={1.9} />
+                      </span>
+                      <h4
+                        className="text-base font-extrabold mb-2"
+                        style={{
+                          color: 'var(--ds-charcoal)',
+                          fontFamily: 'var(--ds-font-display)',
+                        }}
+                      >
+                        {value.title}
+                      </h4>
+                      <p
+                        className="text-sm leading-relaxed"
+                        style={{ color: 'var(--ds-charcoal-muted)' }}
+                      >
+                        {value.description}
+                      </p>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+        </ScrollReveal>
       </div>
     </section>
   );

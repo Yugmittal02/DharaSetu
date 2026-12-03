@@ -2,25 +2,35 @@
 
 import { useState } from 'react';
 import Navbar from '@/components/home/Navbar';
-import HeroNodeNetwork from '@/components/home/HeroNodeNetwork';
+import HeroSection from '@/components/home/HeroSection';
+import TrustStripSection from '@/components/home/TrustStripSection';
 import ProblemSection from '@/components/home/ProblemSection';
 import SolutionBridge from '@/components/home/SolutionBridge';
-import FarmerJourneyStepper from '@/components/home/FarmerJourneyStepper';
-import ArchitectureLayerExplorer from '@/components/home/ArchitectureLayerExplorer';
-import ConsentSimulator from '@/components/home/ConsentSimulator';
-import OfflineSyncSimulator from '@/components/home/OfflineSyncSimulator';
-import CurrentPlatformServices from '@/components/home/CurrentPlatformServices';
-import CenterNetworkSection from '@/components/home/CenterNetworkSection';
-import StakeholderTabs from '@/components/home/StakeholderTabs';
-import RoadmapSection from '@/components/home/RoadmapSection';
-import ImpactMetrics from '@/components/home/ImpactMetrics';
+import CoreServicesSection from '@/components/home/CoreServicesSection';
+import HowItWorksSection from '@/components/home/HowItWorksSection';
+import TrustGovernanceSection from '@/components/home/TrustGovernanceSection';
+import EcosystemSection from '@/components/home/EcosystemSection';
+import BharatpurPilotSection from '@/components/home/BharatpurPilotSection';
+import FutureOpportunitiesSection from '@/components/home/FutureOpportunitiesSection';
 import AboutSection from '@/components/home/AboutSection';
+import FounderStorySection from '@/components/home/FounderStorySection';
 import FinalCTASection from '@/components/home/FinalCTASection';
-import PartnerModal from '@/components/home/PartnerModal';
+import PartnerModal, {
+  type PartnerModalCategory,
+} from '@/components/home/PartnerModal';
 import Footer from '@/components/home/Footer';
 
 export default function HomePage() {
   const [partnerModalOpen, setPartnerModalOpen] = useState(false);
+  const [partnerCategory, setPartnerCategory] =
+    useState<PartnerModalCategory>('CSC / VLE Center Operator');
+
+  const openPartnerModal = (category?: PartnerModalCategory) => {
+    if (category) {
+      setPartnerCategory(category);
+    }
+    setPartnerModalOpen(true);
+  };
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -28,7 +38,8 @@ export default function HomePage() {
     name: 'DharaSetu',
     applicationCategory: 'BusinessApplication / Agriculture',
     operatingSystem: 'Web, Android (PWA)',
-    description: 'Offline-first, consent-driven last-mile access and verification platform for digital agriculture ecosystems in Rajasthan.',
+    description:
+      'Offline-first, consent-driven last-mile access and verification platform for digital agriculture ecosystems in Rajasthan.',
     author: {
       '@type': 'Person',
       name: 'Yug Mittal',
@@ -52,61 +63,53 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      {/* Sticky Header & Navbar */}
-      <Navbar onOpenPartnerModal={() => setPartnerModalOpen(true)} />
+      {/* Phase 4: Sticky Header & Navbar */}
+      <Navbar
+        onOpenPartnerModal={() =>
+          openPartnerModal('FPO / Farmer Cooperative')
+        }
+      />
 
-      {/* Main Sections (01 - 15) */}
+      {/* Main Sections */}
       <main id="main-content">
-        {/* Section 01: Hero with Interactive Ecosystem Diagram */}
-        <HeroNodeNetwork />
+        {/* Phase 5: Editorial Hero */}
+        <HeroSection
+          onOpenPartnerModal={() =>
+            openPartnerModal('CSC / VLE Center Operator')
+          }
+        />
 
-        {/* Section 02: Problem Cards */}
+        {/* Phase 6: Core Storytelling Sections */}
+        <TrustStripSection />
         <ProblemSection />
-
-        {/* Section 03: Solution & Access Bridge */}
         <SolutionBridge />
+        <CoreServicesSection />
+        <HowItWorksSection />
 
-        {/* Section 04: 5-Step Farmer Journey Stepper */}
-        <FarmerJourneyStepper />
+        {/* Phase 7: Trust, Ecosystem & Bharatpur Pilot */}
+        <TrustGovernanceSection />
+        <EcosystemSection
+          onOpenPartnerModal={() =>
+            openPartnerModal('FPO / Farmer Cooperative')
+          }
+        />
+        <BharatpurPilotSection />
+        <FutureOpportunitiesSection />
 
-        {/* Section 05: 4-Layer Architecture Inspector */}
-        <ArchitectureLayerExplorer />
-
-        {/* Section 06: Consent Governance & Control Simulator */}
-        <ConsentSimulator />
-
-        {/* Section 07: Offline-First Capability & Sync Simulator */}
-        <OfflineSyncSimulator />
-
-        {/* Section 08: Current Operational Platform Services (LIVE) */}
-        <CurrentPlatformServices />
-
-        {/* Section 09: Village Center Operator Network */}
-        <CenterNetworkSection />
-
-        {/* Section 10: Value for Stakeholders Tabs */}
-        <StakeholderTabs />
-
-        {/* Section 11 & 12: Expansion Timeline & Future Services Roadmap */}
-        <RoadmapSection />
-
-        {/* Section 13: Impact Objectives & Targets */}
-        <ImpactMetrics />
-
-        {/* Section 14: About DharaSetu & Founder Yug Mittal */}
+        {/* Phase 8: About, Founder Story & Final Conversion */}
         <AboutSection />
-
-        {/* Section 15: Final Call to Action */}
-        <FinalCTASection onOpenPartnerModal={() => setPartnerModalOpen(true)} />
+        <FounderStorySection />
+        <FinalCTASection onOpenPartnerModal={openPartnerModal} />
       </main>
 
-      {/* Footer */}
-      <Footer />
+      {/* Phase 8: Footer */}
+      <Footer onOpenPartnerModal={openPartnerModal} />
 
-      {/* Institutional Inquiry Modal */}
+      {/* Institutional & Center Inquiry Modal */}
       <PartnerModal
         isOpen={partnerModalOpen}
         onClose={() => setPartnerModalOpen(false)}
+        defaultCategory={partnerCategory}
       />
     </div>
   );

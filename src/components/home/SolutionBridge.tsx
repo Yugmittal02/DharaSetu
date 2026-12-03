@@ -1,125 +1,314 @@
-'use client';
+import {
+  ArrowRight,
+  Building2,
+  Handshake,
+  Layers,
+  ShieldCheck,
+  Sprout,
+  Store,
+  UserCheck,
+} from 'lucide-react';
+import ScrollReveal from './ScrollReveal';
+
+const ECOSYSTEM_TIERS = [
+  {
+    role: 'Farmers',
+    detail: 'Structured profiles, clear consent, and local guidance',
+    icon: UserCheck,
+    tone: 'ivory',
+  },
+  {
+    role: 'DharaSetu',
+    detail:
+      'The Rural Access Layer — organizing farmer information, verification workflows, and service coordination',
+    icon: Layers,
+    tone: 'forest',
+  },
+  {
+    role: 'Local Centers',
+    detail: 'Participating village operators providing assisted onboarding and printed receipts',
+    icon: Store,
+    tone: 'ivory',
+  },
+  {
+    role: 'FPOs and Cooperatives',
+    detail: 'Organized village-level member profiles and seasonal input requirements',
+    icon: Handshake,
+    tone: 'sage',
+  },
+  {
+    role: 'Relevant Agricultural Service Providers',
+    detail: 'Advisory, scheme information, and partner-facilitated agricultural services',
+    icon: Building2,
+    tone: 'blue',
+  },
+];
+
+const OPERATING_COMMITMENTS = [
+  {
+    title: 'Free for Farmers',
+    text: 'Farmer access remains free, supported by guided onboarding through local centers.',
+    icon: Sprout,
+  },
+  {
+    title: 'Clear Institutional Boundaries',
+    text: 'DharaSetu does not sell agricultural products, lend money directly, or store farmers’ money.',
+    icon: ShieldCheck,
+  },
+  {
+    title: 'Human + Digital Access',
+    text: 'Local operators bridge rural connectivity and literacy gaps so digital tools stay approachable.',
+    icon: Store,
+  },
+];
 
 export default function SolutionBridge() {
-  const pillars = [
-    { title: 'Farmer-Centric Profile', desc: 'Single structured digital profile aggregating core farmer context with unique Kisan ID.', icon: '👨‍🌾' },
-    { title: 'Verification Workflows', desc: 'Standardized ground verification mechanisms for identity, crop, and land details.', icon: '✅' },
-    { title: 'Consent Management', desc: 'Granular, farmer-authorized purpose consent before sharing data with any service.', icon: '🛡️' },
-    { title: 'Offline-First Access', desc: 'Seamless offline data capture with cryptographic local encryption & sync validation.', icon: '⚡' },
-    { title: 'Interoperability Layer', desc: 'Modular schemas compatible with state registries, bank APIs, and agritech systems.', icon: '🔗' },
-    { title: 'Assisted Rural Access', desc: 'On-ground execution via CSC/VLE operators, FPOs, and village cooperatives.', icon: '🏪' },
-  ];
-
   return (
-    <section id="solution" style={{ padding: 'clamp(44px, 6vw, 88px) 16px', background: '#FFFFFF' }}>
-      <div className="container-custom">
-        {/* Header */}
-        <div style={{ textAlign: 'center', maxWidth: 780, margin: '0 auto 44px' }}>
-          <div className="section-tag" style={{ marginBottom: 14 }}>
-            <span>🌱 The DharaSetu Solution</span>
-          </div>
-          <h2 style={{ fontSize: 'clamp(26px, 4vw, 44px)', fontWeight: 900, color: '#064E3B', lineHeight: 1.15, letterSpacing: '-0.02em', marginBottom: 14 }}>
-            DharaSetu Bridges the Gap
-          </h2>
-          <p style={{ fontSize: 'clamp(15px, 2vw, 18px)', fontWeight: 700, color: '#D97706', marginBottom: 10 }}>
-            From digital infrastructure to real farmer access.
-          </p>
-          <p style={{ fontSize: 'clamp(13px, 1.6vw, 15px)', color: '#475569', lineHeight: 1.6, maxWidth: 640, margin: '0 auto' }}>
-            We provide a trust layer that enables farmers, village operators, government ecosystems, and agritech partners to exchange authorized data effortlessly.
-          </p>
-        </div>
-
-        {/* Central Bridge Diagram Visual */}
-        <div
-          style={{
-            background: 'linear-gradient(180deg, #F8FAFC 0%, #ECFDF5 50%, #F8FAFC 100%)',
-            border: '1px solid #A7F3D0',
-            borderRadius: 24,
-            padding: '24px 16px',
-            marginBottom: 44,
-            boxShadow: '0 10px 30px rgba(6, 78, 59, 0.05)',
-          }}
-        >
-          <h3 style={{ fontSize: 12, fontWeight: 800, color: '#064E3B', textTransform: 'uppercase', letterSpacing: '0.08em', textAlign: 'center', marginBottom: 20 }}>
-            DharaSetu Architecture & Access Bridge
-          </h3>
-
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-            {/* Top Layer: Digital Agriculture Infrastructure */}
-            <div style={{ background: '#FFFFFF', borderRadius: 16, padding: '16px', border: '1px solid #CBD5E1', textAlign: 'center' }}>
-              <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 8, marginBottom: 8, flexWrap: 'wrap' }}>
-                <span style={{ fontSize: 18 }}>🏛️</span>
-                <span style={{ fontSize: 13, fontWeight: 800, color: '#1E293B', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-                  Top Layer: Digital Agriculture Infrastructure & Registries
-                </span>
-                <span className="badge-proposed">Compatible Architecture</span>
-              </div>
-              <div style={{ display: 'flex', justifyContent: 'center', gap: 8, flexWrap: 'wrap' }}>
-                {['Farmer Registry', 'Land Records (DLRMP)', 'Crop Information Systems', 'Authorized Identity'].map((item, idx) => (
-                  <span key={idx} style={{ padding: '5px 10px', background: '#F1F5F9', color: '#475569', borderRadius: 8, fontSize: 11, fontWeight: 700 }}>
-                    {item}
-                  </span>
-                ))}
-              </div>
+    <section
+      id="solution"
+      aria-labelledby="solution-heading"
+      className="ds-section ds-section-ivory"
+      style={{ borderBottom: '1px solid var(--ds-border)' }}
+    >
+      <div className="ds-container">
+        <ScrollReveal>
+          {/* Section Header */}
+          <div className="max-w-3xl mx-auto text-center mb-12 lg:mb-14">
+            <div className="ds-eyebrow mb-4">
+              <span>The Rural Access Layer for Digital Agriculture</span>
             </div>
 
-            {/* Downward Connector Arrow */}
-            <div style={{ textAlign: 'center', fontSize: 18, color: '#059669', fontWeight: 900 }}>
-              ↓
-            </div>
-
-            {/* Middle Layer: DharaSetu Trust & Interoperability Access Layer */}
-            <div
-              style={{
-                background: 'linear-gradient(135deg, #064E3B 0%, #047857 100%)',
-                borderRadius: 18,
-                padding: '20px 16px',
-                color: '#FFFFFF',
-                textAlign: 'center',
-                boxShadow: '0 8px 25px rgba(6, 78, 59, 0.25)',
-                position: 'relative',
-              }}
+            <h2
+              id="solution-heading"
+              className="ds-h1 mb-4"
+              style={{ color: 'var(--ds-charcoal)' }}
             >
-              <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '3px 10px', background: 'rgba(245, 158, 11, 0.25)', borderRadius: 20, marginBottom: 10 }}>
-                <span style={{ fontSize: 11, fontWeight: 800, color: '#FDE68A' }}>DharaSetu Access & Interoperability Layer</span>
+              Technology That Connects Farmers to{' '}
+              <span style={{ color: 'var(--ds-forest)' }}>Opportunity.</span>
+            </h2>
+
+            <p
+              className="ds-body-lg mx-auto"
+              style={{ color: 'var(--ds-charcoal-muted)' }}
+            >
+              DharaSetu brings structured farmer information, trusted local
+              access and agricultural service connections into a more
+              coordinated digital ecosystem.
+            </p>
+          </div>
+
+          {/* Main Asymmetric Ecosystem + Principles Composition */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            {/* LEFT: Clean 5-Stage Connected Ecosystem Illustration */}
+            <div className="lg:col-span-7">
+              <div
+                className="rounded-2xl p-5 sm:p-7"
+                style={{
+                  backgroundColor: 'var(--ds-white)',
+                  border: '1px solid var(--ds-border)',
+                  boxShadow: 'var(--ds-shadow-md)',
+                }}
+              >
+                <div className="flex items-center justify-between gap-3 pb-4 mb-5 border-b border-[var(--ds-border-subtle)]">
+                  <div>
+                    <p
+                      className="text-xs font-bold uppercase tracking-wider"
+                      style={{ color: 'var(--ds-gold-ink)' }}
+                    >
+                      Connected Access Model
+                    </p>
+                    <h3
+                      className="text-base sm:text-lg font-extrabold"
+                      style={{
+                        color: 'var(--ds-forest)',
+                        fontFamily: 'var(--ds-font-display)',
+                      }}
+                    >
+                      How DharaSetu Links Rural Communities
+                    </h3>
+                  </div>
+                  <span className="ds-badge ds-status-info hidden sm:inline-flex">
+                    Ecosystem View
+                  </span>
+                </div>
+
+                {/* Vertical Connected Stack */}
+                <div className="flex flex-col items-stretch">
+                  {ECOSYSTEM_TIERS.map((tier, index) => {
+                    const Icon = tier.icon;
+                    const isForest = tier.tone === 'forest';
+                    const isSage = tier.tone === 'sage';
+                    const isBlue = tier.tone === 'blue';
+
+                    return (
+                      <div key={tier.role} className="flex flex-col items-center">
+                        <div
+                          className="w-full rounded-xl p-4 sm:px-5 transition-colors"
+                          style={{
+                            backgroundColor: isForest
+                              ? 'var(--ds-forest)'
+                              : isSage
+                              ? 'var(--ds-sage-soft)'
+                              : isBlue
+                              ? 'var(--ds-trust-blue-soft)'
+                              : 'var(--ds-ivory-soft)',
+                            border: isForest
+                              ? '1.5px solid var(--ds-gold)'
+                              : isBlue
+                              ? '1px solid var(--ds-status-info-border)'
+                              : isSage
+                              ? '1px solid var(--ds-sage-light)'
+                              : '1px solid var(--ds-border)',
+                            color: isForest ? 'var(--ds-white)' : 'var(--ds-charcoal)',
+                          }}
+                        >
+                          <div className="flex items-start gap-3.5">
+                            <span
+                              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg"
+                              style={{
+                                backgroundColor: isForest
+                                  ? 'rgba(212, 160, 23, 0.18)'
+                                  : isBlue
+                                  ? 'var(--ds-white)'
+                                  : isSage
+                                  ? 'var(--ds-white)'
+                                  : 'var(--ds-forest-soft)',
+                                color: isForest
+                                  ? 'var(--ds-gold-light)'
+                                  : isBlue
+                                  ? 'var(--ds-trust-blue-ink)'
+                                  : isSage
+                                  ? 'var(--ds-sage-dark)'
+                                  : 'var(--ds-forest)',
+                              }}
+                              aria-hidden="true"
+                            >
+                              <Icon className="h-5 w-5" strokeWidth={1.85} />
+                            </span>
+                            <div className="min-w-0">
+                              <div className="flex flex-wrap items-center gap-2">
+                                <span
+                                  className="text-sm sm:text-base font-extrabold"
+                                  style={{ fontFamily: 'var(--ds-font-display)' }}
+                                >
+                                  {tier.role}
+                                </span>
+                                {isForest && (
+                                  <span
+                                    className="rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide"
+                                    style={{
+                                      backgroundColor: 'rgba(212, 160, 23, 0.2)',
+                                      color: 'var(--ds-gold-light)',
+                                    }}
+                                  >
+                                    Access Layer
+                                  </span>
+                                )}
+                              </div>
+                              <p
+                                className="text-xs sm:text-sm leading-relaxed mt-0.5"
+                                style={{
+                                  color: isForest
+                                    ? 'rgba(245, 243, 234, 0.88)'
+                                    : 'var(--ds-charcoal-muted)',
+                                }}
+                              >
+                                {tier.detail}
+                              </p>
+                            </div>
+                          </div>
+                        </div>
+
+                        {/* Minimal Connector Line */}
+                        {index < ECOSYSTEM_TIERS.length - 1 && (
+                          <div
+                            aria-hidden="true"
+                            className="flex flex-col items-center py-1"
+                          >
+                            <span
+                              className="h-4 w-px"
+                              style={{ backgroundColor: 'var(--ds-border-strong)' }}
+                            />
+                            <span
+                              className="h-1.5 w-1.5 rounded-full"
+                              style={{ backgroundColor: 'var(--ds-gold)' }}
+                            />
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
               </div>
-              <h4 style={{ fontSize: 'clamp(16px, 2.5vw, 22px)', fontWeight: 900, marginBottom: 8 }}>
-                Offline Sync • Verification Engine • Consent Manager • Audit Trail
-              </h4>
-              <p style={{ fontSize: 13, color: 'rgba(255, 255, 255, 0.85)', maxWidth: 700, margin: '0 auto' }}>
-                Bridging institutional databases with ground-level rural realities through simple, consent-driven workflows.
-              </p>
             </div>
 
-            {/* Downward Connector Arrow */}
-            <div style={{ textAlign: 'center', fontSize: 18, color: '#059669', fontWeight: 900 }}>
-              ↓
-            </div>
-
-            {/* Bottom Layer: Last Mile Access & Services */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: 14 }}>
-              <div style={{ background: '#FFFFFF', borderRadius: 16, padding: '16px', border: '1px solid #A7F3D0' }}>
-                <h5 style={{ fontSize: 13, fontWeight: 800, color: '#064E3B', marginBottom: 6 }}>🏪 Last-Mile Access Layer</h5>
-                <p style={{ fontSize: 12, color: '#475569' }}>CSC / VLE Operators • FPOs • Village Cooperatives • Farmers</p>
+            {/* RIGHT: Operating Principles & CTA */}
+            <div className="lg:col-span-5 flex flex-col gap-5">
+              <div>
+                <p
+                  className="text-xs font-bold uppercase tracking-wider mb-2"
+                  style={{ color: 'var(--ds-forest)' }}
+                >
+                  Designed for Practical Adoption
+                </p>
+                <h3
+                  className="ds-h2 mb-3"
+                  style={{ color: 'var(--ds-charcoal)' }}
+                >
+                  Built around local trust, not complex portals.
+                </h3>
+                <p
+                  className="ds-body-sm leading-relaxed"
+                  style={{ color: 'var(--ds-charcoal-muted)' }}
+                >
+                  Instead of expecting every farmer to manage scattered apps and
+                  forms alone, DharaSetu equips trusted rural touchpoints to
+                  coordinate profiles and service requests cleanly.
+                </p>
               </div>
-              <div style={{ background: '#FFFFFF', borderRadius: 16, padding: '16px', border: '1px solid #FDE68A' }}>
-                <h5 style={{ fontSize: 13, fontWeight: 800, color: '#D97706', marginBottom: 6 }}>🌾 Agri-Services Ecosystem</h5>
-                <p style={{ fontSize: 12, color: '#475569' }}>Input Aggregation • Advisory • KCC Credit • Insurance • Markets</p>
+
+              <div className="space-y-3.5">
+                {OPERATING_COMMITMENTS.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <div key={item.title} className="ds-card-feature flex gap-3.5">
+                      <span
+                        className="ds-icon-box ds-icon-box-sage !h-9 !w-9 !rounded-lg mt-0.5"
+                        aria-hidden="true"
+                      >
+                        <Icon className="h-4 w-4" strokeWidth={1.9} />
+                      </span>
+                      <div>
+                        <h4
+                          className="text-sm font-bold mb-0.5"
+                          style={{
+                            color: 'var(--ds-charcoal)',
+                            fontFamily: 'var(--ds-font-display)',
+                          }}
+                        >
+                          {item.title}
+                        </h4>
+                        <p
+                          className="text-xs leading-relaxed"
+                          style={{ color: 'var(--ds-charcoal-muted)' }}
+                        >
+                          {item.text}
+                        </p>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              <div className="pt-2">
+                <a href="#services-live" className="ds-btn ds-btn-primary">
+                  <span>Explore Core Services</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </a>
               </div>
             </div>
           </div>
-        </div>
-
-        {/* 6 Core Pillars Grid */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 20 }}>
-          {pillars.map((pillar, idx) => (
-            <div key={idx} className="card" style={{ padding: '24px 20px', borderRadius: 16, background: '#FFFFFF', border: '1px solid #E2E8F0' }}>
-              <div style={{ fontSize: 28, marginBottom: 12 }}>{pillar.icon}</div>
-              <h3 style={{ fontSize: 17, fontWeight: 800, color: '#0F172A', marginBottom: 6 }}>{pillar.title}</h3>
-              <p style={{ fontSize: 13, color: '#475569', lineHeight: 1.6 }}>{pillar.desc}</p>
-            </div>
-          ))}
-        </div>
+        </ScrollReveal>
       </div>
     </section>
   );
