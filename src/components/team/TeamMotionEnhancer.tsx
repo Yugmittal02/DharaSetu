@@ -6,6 +6,9 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
+/**
+ * Restrained editorial reveal choreography scoped strictly to the /team route.
+ */
 export default function TeamMotionEnhancer({
   children,
 }: {
@@ -24,118 +27,68 @@ export default function TeamMotionEnhancer({
     if (prefersReduced) return;
 
     const ctx = gsap.context(() => {
-      // 1. Hero staggered editorial entrance
       const heroItems = gsap.utils.toArray<HTMLElement>(
         '[data-team-anim="hero-item"]'
       );
       if (heroItems.length > 0) {
         gsap.fromTo(
           heroItems,
-          { y: 20, opacity: 0.78 },
+          { y: 14, opacity: 0.85 },
           {
             y: 0,
             opacity: 1,
-            duration: 0.65,
+            duration: 0.55,
             stagger: 0.08,
-            ease: 'power3.out',
+            ease: 'power2.out',
             clearProps: 'transform,opacity',
           }
         );
       }
 
-      // 2. Numeric count-up metrics in hero card
-      const counters = gsap.utils.toArray<HTMLElement>('[data-count-to]');
-      counters.forEach((el) => {
-        const targetVal = Number(el.dataset.countTo || '0');
-        const prefix = el.dataset.countPrefix || '';
-        const pad = el.dataset.countPad === 'true';
-        if (!targetVal) return;
-
-        const state = { val: 0 };
-        gsap.to(state, {
-          val: targetVal,
-          duration: 1.05,
-          ease: 'power2.out',
-          onUpdate: () => {
-            const current = Math.round(state.val);
-            const formatted =
-              pad && current < 10 ? `0${current}` : `${current}`;
-            el.textContent = `${prefix}${formatted}`;
-          },
-        });
-      });
-
-      // 3. Dedicated Member Spotlight Left Card Animations
-      const profileCards = gsap.utils.toArray<HTMLElement>(
-        '[data-team-anim="profile-card"]'
+      const revealBlocks = gsap.utils.toArray<HTMLElement>(
+        '[data-team-anim="reveal"]'
       );
-      profileCards.forEach((card) => {
-        gsap.fromTo(
-          card,
-          { x: -20, y: 12, opacity: 0.8 },
-          {
-            x: 0,
-            y: 0,
-            opacity: 1,
-            duration: 0.72,
-            ease: 'power2.out',
-            clearProps: 'transform,opacity',
-            scrollTrigger: {
-              trigger: card,
-              start: 'top 84%',
-              once: true,
-            },
-          }
-        );
-      });
-
-      // 4. Dedicated Member Narrative Columns
-      const narrativeBlocks = gsap.utils.toArray<HTMLElement>(
-        '[data-team-anim="narrative"]'
-      );
-      narrativeBlocks.forEach((block) => {
+      revealBlocks.forEach((block) => {
         gsap.fromTo(
           block,
-          { x: 20, y: 10, opacity: 0.82 },
+          { y: 16, opacity: 0.85 },
           {
-            x: 0,
             y: 0,
             opacity: 1,
-            duration: 0.72,
+            duration: 0.6,
             ease: 'power2.out',
             clearProps: 'transform,opacity',
             scrollTrigger: {
               trigger: block,
-              start: 'top 84%',
+              start: 'top 86%',
               once: true,
             },
           }
         );
       });
 
-      // 5. Staggered Grid Cards inside Member & Internship Sections
       const staggerGroups = gsap.utils.toArray<HTMLElement>(
         '[data-team-anim="stagger-group"]'
       );
       staggerGroups.forEach((group) => {
-        const cards = group.querySelectorAll<HTMLElement>(
-          '[data-team-anim="stagger-card"]'
+        const items = group.querySelectorAll<HTMLElement>(
+          '[data-team-anim="stagger-item"]'
         );
-        if (cards.length === 0) return;
+        if (items.length === 0) return;
 
         gsap.fromTo(
-          cards,
-          { y: 22, opacity: 0.8 },
+          items,
+          { y: 14, opacity: 0.85 },
           {
             y: 0,
             opacity: 1,
-            duration: 0.62,
-            stagger: 0.08,
+            duration: 0.55,
+            stagger: 0.09,
             ease: 'power2.out',
             clearProps: 'transform,opacity',
             scrollTrigger: {
               trigger: group,
-              start: 'top 85%',
+              start: 'top 86%',
               once: true,
             },
           }
@@ -147,7 +100,7 @@ export default function TeamMotionEnhancer({
   }, []);
 
   return (
-    <div ref={rootRef} data-gsap-managed="true">
+    <div ref={rootRef} data-team-scope="true">
       {children}
     </div>
   );
