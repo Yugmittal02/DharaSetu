@@ -412,14 +412,14 @@ export default function CoreServicesSection() {
                   </div>
 
                   <div className="ds-cta-group">
-                    <Link href="/center/login" className="ds-btn ds-btn-gold">
-                      <span>Center Operator Login</span>
+                    <Link href="/farmer-services" className="ds-btn ds-btn-gold">
+                      <span>Explore Farmer Services</span>
                       <ArrowRight className="h-4 w-4" aria-hidden="true" />
                     </Link>
 
-                    <a href="#journey" className="ds-btn ds-btn-ghost-dark">
-                      <span>See How It Works</span>
-                    </a>
+                    <Link href="/platform" className="ds-btn ds-btn-ghost-dark">
+                      <span>Platform &amp; Governance</span>
+                    </Link>
                   </div>
                 </div>
 

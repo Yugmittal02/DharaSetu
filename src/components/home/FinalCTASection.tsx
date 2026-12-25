@@ -9,16 +9,26 @@ import {
   Store,
   UserCheck,
 } from 'lucide-react';
+import { usePublicInquiry } from '@/components/public/PublicPageChrome';
 import ScrollReveal from './ScrollReveal';
 import type { PartnerModalCategory } from './PartnerModal';
 
 interface FinalCTASectionProps {
-  onOpenPartnerModal: (category?: PartnerModalCategory) => void;
+  onOpenPartnerModal?: (category?: PartnerModalCategory) => void;
 }
 
 export default function FinalCTASection({
   onOpenPartnerModal,
 }: FinalCTASectionProps) {
+  const inquiryCtx = usePublicInquiry();
+
+  const triggerModal = (category: PartnerModalCategory) => {
+    if (onOpenPartnerModal) {
+      onOpenPartnerModal(category);
+    } else {
+      inquiryCtx?.openInquiryModal(category);
+    }
+  };
   return (
     <section
       id="final-cta"
@@ -118,13 +128,13 @@ export default function FinalCTASection({
                 </p>
               </div>
 
-              <a
-                href="#services-live"
+              <Link
+                href="/farmer-services"
                 className="ds-btn ds-btn-ghost-dark w-full justify-between"
               >
                 <span>Explore Farmer Services</span>
                 <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-              </a>
+              </Link>
             </article>
 
             {/* B. Center Operators */}
@@ -177,7 +187,7 @@ export default function FinalCTASection({
 
               <button
                 type="button"
-                onClick={() => onOpenPartnerModal('CSC / VLE Center Operator')}
+                onClick={() => triggerModal('CSC / VLE Center Operator')}
                 className="ds-btn ds-btn-gold w-full justify-between"
               >
                 <span>Become a DharaSetu Center</span>
@@ -234,7 +244,7 @@ export default function FinalCTASection({
 
               <button
                 type="button"
-                onClick={() => onOpenPartnerModal('FPO / Farmer Cooperative')}
+                onClick={() => triggerModal('FPO / Farmer Cooperative')}
                 className="ds-btn ds-btn-ghost-dark w-full justify-between"
               >
                 <span>Partner With DharaSetu</span>
@@ -247,6 +257,7 @@ export default function FinalCTASection({
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 text-xs sm:text-sm pt-2">
             <Link
               href="/center/login"
+              rel="nofollow"
               className="inline-flex items-center gap-1.5 font-semibold no-underline transition-colors text-[rgba(245,243,234,0.85)] hover:text-[#D4A017]"
             >
               <LogIn className="h-3.5 w-3.5" aria-hidden="true" />

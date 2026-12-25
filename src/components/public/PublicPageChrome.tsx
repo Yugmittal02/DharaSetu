@@ -17,9 +17,12 @@ interface PublicInquiryContextValue {
   openInquiryModal: (category?: PartnerModalCategory) => void;
 }
 
-const PublicInquiryContext = createContext<PublicInquiryContextValue | null>(
-  null
-);
+export const PublicInquiryContext =
+  createContext<PublicInquiryContextValue | null>(null);
+
+export function usePublicInquiry() {
+  return useContext(PublicInquiryContext);
+}
 
 interface PublicPageChromeProps {
   children: ReactNode;

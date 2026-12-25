@@ -28,53 +28,80 @@ export const viewport: Viewport = {
   maximumScale: 5,
 };
 
+import {
+  DEFAULT_OG_IMAGE,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_URL,
+} from "@/lib/seo";
+
 export const metadata: Metadata = {
-  title: "DharaSetu | Digital Agriculture & Agristack Last-Mile Access",
-  description: "DharaSetu is a rural-first digital agriculture platform designed to connect Rajasthan's digital agricultural infrastructure with farmers at the last mile.",
+  title: {
+    default: "DharaSetu | Digital Agriculture & Rural Access in Bharatpur, Rajasthan",
+    template: "%s | DharaSetu",
+  },
+  description: SITE_DESCRIPTION,
   keywords: [
     "DharaSetu",
-    "Rajasthan Agristack",
+    "धारासेतु",
     "Digital Agriculture Rajasthan",
-    "Farmer Registry",
-    "Agristack",
     "Bharatpur Agritech",
-    "Rural Technology",
-    "Farmer Digital Services",
+    "Rural Access Layer",
+    "Kisan Profile Rajasthan",
     "CSC VLE Agriculture",
-    "Digital Public Infrastructure"
+    "FPO Coordination Bharatpur",
+    "Rural Technology India",
+    "Farmer Digital Services",
+    "AgriStack Interoperability",
   ],
-  authors: [{ name: "Yug Mittal", url: "https://dharasetu.in" }],
-  creator: "DharaSetu",
-  publisher: "DharaSetu",
-  metadataBase: new URL("https://dharasetu.in"),
+  authors: [{ name: "Yug Mittal", url: `${SITE_URL}/team#member-yug` }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
+  applicationName: SITE_NAME,
+  category: "Agriculture",
+  metadataBase: new URL(SITE_URL),
   alternates: {
-    canonical: "https://dharasetu.in",
+    canonical: SITE_URL,
   },
   openGraph: {
-    title: "DharaSetu | Digital Agriculture & Agristack Last-Mile Access",
-    description: "Offline-first, consent-driven last-mile digital agriculture access layer starting from Bharatpur, Rajasthan.",
-    url: "https://dharasetu.in",
-    siteName: "DharaSetu",
+    title: "DharaSetu | Digital Agriculture & Rural Access in Bharatpur, Rajasthan",
+    description:
+      "Consent-aware, assisted last-mile digital agriculture access layer starting from Bharatpur, Rajasthan. Free for farmers.",
+    url: SITE_URL,
+    siteName: SITE_NAME,
     locale: "en_IN",
     type: "website",
-    images: [
-      {
-        url: "/hero-banner.png",
-        width: 1200,
-        height: 630,
-        alt: "DharaSetu Digital Agriculture Platform",
-      },
-    ],
+    images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
-    title: "DharaSetu | Digital Agriculture & Agristack Last-Mile Access",
-    description: "Connecting Digital Agriculture Infrastructure with Farmers at the Last Mile in Rajasthan.",
-    images: ["/hero-banner.png"],
+    title: "DharaSetu | Digital Agriculture & Rural Access in Bharatpur, Rajasthan",
+    description:
+      "Connecting farmers, local CSC/VLE centers, and FPOs in Bharatpur, Rajasthan through accessible agricultural technology.",
+    images: [DEFAULT_OG_IMAGE.url],
   },
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/logo-mark.png", type: "image/png", sizes: "512x512" },
+    ],
+    apple: [{ url: "/logo-mark.png", sizes: "512x512", type: "image/png" }],
+  },
+  verification: {
+    google:
+      process.env.GOOGLE_SITE_VERIFICATION ||
+      "2AO7Uhi1iMjqvDp1jTzktDJXg0gWulfIWtPAWGPyTlY",
   },
 };
 

@@ -1,48 +1,50 @@
 import type { MetadataRoute } from 'next';
+import { SITE_URL } from '@/lib/seo';
+
+// Keep lastModified tied to real content revisions rather than regenerating `new Date()` per request.
+const LAST_SEO_UPDATE = '2026-12-25';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://dharasetu.in';
-
   return [
     {
-      url: baseUrl,
-      lastModified: new Date(),
+      url: SITE_URL,
+      lastModified: LAST_SEO_UPDATE,
       changeFrequency: 'weekly',
       priority: 1.0,
     },
     {
-      url: `${baseUrl}/farmer-services`,
-      lastModified: new Date(),
+      url: `${SITE_URL}/farmer-services`,
+      lastModified: LAST_SEO_UPDATE,
       changeFrequency: 'weekly',
       priority: 0.9,
     },
     {
-      url: `${baseUrl}/become-a-center`,
-      lastModified: new Date(),
+      url: `${SITE_URL}/become-a-center`,
+      lastModified: LAST_SEO_UPDATE,
       changeFrequency: 'weekly',
       priority: 0.9,
     },
     {
-      url: `${baseUrl}/partnerships`,
-      lastModified: new Date(),
+      url: `${SITE_URL}/partnerships`,
+      lastModified: LAST_SEO_UPDATE,
       changeFrequency: 'weekly',
       priority: 0.9,
     },
     {
-      url: `${baseUrl}/platform`,
-      lastModified: new Date(),
+      url: `${SITE_URL}/platform`,
+      lastModified: LAST_SEO_UPDATE,
       changeFrequency: 'monthly',
       priority: 0.8,
     },
     {
-      url: `${baseUrl}/about`,
-      lastModified: new Date(),
+      url: `${SITE_URL}/about`,
+      lastModified: LAST_SEO_UPDATE,
       changeFrequency: 'monthly',
       priority: 0.8,
     },
     {
-      url: `${baseUrl}/team`,
-      lastModified: new Date(),
+      url: `${SITE_URL}/team`,
+      lastModified: LAST_SEO_UPDATE,
       changeFrequency: 'monthly',
       priority: 0.8,
     },

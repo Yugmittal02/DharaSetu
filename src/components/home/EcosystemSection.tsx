@@ -11,6 +11,7 @@ import {
   Store,
   UserCheck,
 } from 'lucide-react';
+import { usePublicInquiry } from '@/components/public/PublicPageChrome';
 import ScrollReveal from './ScrollReveal';
 import heroFarmerPhoto from '../../../public/images/hero-rajasthan-farmer.jpg';
 import centerDeskPhoto from '../../../public/images/center-assisted-desk.jpg';
@@ -23,10 +24,15 @@ interface EcosystemSectionProps {
 export default function EcosystemSection({
   onOpenPartnerModal,
 }: EcosystemSectionProps) {
+  const inquiryCtx = usePublicInquiry();
+
   const handleOpenPartner = (e: React.MouseEvent<HTMLAnchorElement>) => {
     if (onOpenPartnerModal) {
       e.preventDefault();
       onOpenPartnerModal();
+    } else if (inquiryCtx) {
+      e.preventDefault();
+      inquiryCtx.openInquiryModal('FPO / Farmer Cooperative');
     }
   };
 
@@ -126,13 +132,13 @@ export default function EcosystemSection({
                   </div>
 
                   <div>
-                    <a
-                      href="#services-live"
+                    <Link
+                      href="/farmer-services"
                       className="ds-btn ds-btn-primary"
                     >
                       <span>Explore Farmer Services</span>
                       <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                    </a>
+                    </Link>
                   </div>
                 </div>
 
@@ -230,17 +236,17 @@ export default function EcosystemSection({
                   </div>
 
                   <div className="ds-cta-group">
-                    <a
-                      href="#final-cta"
-                      onClick={handleOpenPartner}
+                    <Link
+                      href="/become-a-center"
                       className="ds-btn ds-btn-gold"
                     >
                       <span>Become a DharaSetu Center</span>
                       <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                    </a>
+                    </Link>
 
                     <Link
                       href="/center/login"
+                      rel="nofollow"
                       className="ds-btn ds-btn-secondary"
                     >
                       <span>Existing Center Login</span>
@@ -330,14 +336,13 @@ export default function EcosystemSection({
                   </div>
 
                   <div>
-                    <a
-                      href="#final-cta"
-                      onClick={handleOpenPartner}
+                    <Link
+                      href="/partnerships"
                       className="ds-btn ds-btn-primary"
                     >
                       <span>Explore FPO Partnerships</span>
                       <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                    </a>
+                    </Link>
                   </div>
                 </div>
               </article>
@@ -442,15 +447,21 @@ export default function EcosystemSection({
                   </div>
                 </div>
 
-                <div>
-                  <a
-                    href="#final-cta"
+                <div className="ds-cta-group">
+                  <Link
+                    href="/partnerships#institutional-facilitation"
                     onClick={handleOpenPartner}
                     className="ds-btn ds-btn-gold"
                   >
                     <span>Partner With DharaSetu</span>
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </a>
+                  </Link>
+                  <Link
+                    href="/platform"
+                    className="ds-btn ds-btn-ghost-dark"
+                  >
+                    <span>View Architecture</span>
+                  </Link>
                 </div>
               </article>
             </div>

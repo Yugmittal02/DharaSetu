@@ -24,26 +24,26 @@ import {
   FarmerServicesChrome,
 } from '@/components/farmer-services/FarmerServicesChrome';
 import FarmerFaqAccordion from '@/components/farmer-services/FarmerFaqAccordion';
+import JsonLd from '@/components/seo/JsonLd';
+import { FARMER_FAQS } from '@/data/faqs';
+import {
+  buildBreadcrumbSchema,
+  buildFaqSchema,
+  createPageMetadata,
+  ORG_ID,
+  SITE_URL,
+} from '@/lib/seo';
 import heroFarmerPhoto from '../../../public/images/hero-rajasthan-farmer.jpg';
 import centerDeskPhoto from '../../../public/images/center-assisted-desk.jpg';
 
-export const metadata: Metadata = {
-  title: 'Farmer Services | DharaSetu',
+export const metadata: Metadata = createPageMetadata({
+  title: 'Farmer Services & Kisan Profile in Rajasthan',
   description:
-    "Explore DharaSetu's farmer profiles, verification workflows, agricultural information and local service access initiatives in Rajasthan.",
-  alternates: {
-    canonical: 'https://dharasetu.in/farmer-services',
-  },
-  openGraph: {
-    title: 'Farmer Services | DharaSetu',
-    description:
-      "Explore DharaSetu's farmer profiles, verification workflows, agricultural information and local service access initiatives in Rajasthan.",
-    url: 'https://dharasetu.in/farmer-services',
-    siteName: 'DharaSetu',
-    locale: 'en_IN',
-    type: 'website',
-  },
-};
+    'Explore DharaSetu’s free assisted farmer profiles, Kisan ID reference workflows, seasonal crop intake, and local village center support starting in Bharatpur, Rajasthan.',
+  path: '/farmer-services',
+  ogDescription:
+    'Free assisted farmer profiles, transparent verification workflows, and local agricultural service access starting from Bharatpur, Rajasthan.',
+});
 
 const ONBOARDING_STEPS = [
   {
@@ -110,8 +110,39 @@ const TRUST_HIGHLIGHTS = [
 ];
 
 export default function FarmerServicesPage() {
+  const structuredData = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      buildBreadcrumbSchema([
+        { name: 'Home', path: '/' },
+        { name: 'Farmer Services', path: '/farmer-services' },
+      ]),
+      buildFaqSchema(FARMER_FAQS),
+      {
+        '@type': 'Service',
+        '@id': `${SITE_URL}/farmer-services#service`,
+        name: 'Assisted Farmer Profile & Local Agricultural Access',
+        serviceType: 'Digital Agriculture Access & Farmer Onboarding',
+        provider: { '@id': ORG_ID },
+        areaServed: {
+          '@type': 'AdministrativeArea',
+          name: 'Bharatpur, Rajasthan, India',
+        },
+        description:
+          'Free assisted farmer profile creation, verification review workflows, seasonal crop requirement intake, and local center support through participating DharaSetu Centers.',
+        offers: {
+          '@type': 'Offer',
+          price: '0',
+          priceCurrency: 'INR',
+          description: 'Free for farmers at participating local centers.',
+        },
+      },
+    ],
+  };
+
   return (
     <FarmerServicesChrome>
+      <JsonLd data={structuredData} />
       {/* ====================================================================
           SECTION 01 — FARMER SERVICES HERO
          ==================================================================== */}
@@ -1240,6 +1271,7 @@ export default function FarmerServicesPage() {
                 </span>
                 <Link
                   href="/center/login"
+                  rel="nofollow"
                   className="font-semibold no-underline transition-colors text-[rgba(245,243,234,0.82)] hover:text-[#D4A017]"
                 >
                   Authorized Center Operator Login →

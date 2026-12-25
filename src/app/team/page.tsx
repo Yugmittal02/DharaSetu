@@ -16,6 +16,13 @@ import {
   PublicPageChrome,
 } from '@/components/public/PublicPageChrome';
 import TeamMotionEnhancer from '@/components/team/TeamMotionEnhancer';
+import JsonLd from '@/components/seo/JsonLd';
+import {
+  buildBreadcrumbSchema,
+  createPageMetadata,
+  ORG_ID,
+  SITE_URL,
+} from '@/lib/seo';
 import bharatpurLandscape from '../../../public/images/bharatpur-landscape.jpg';
 import yugPortrait from '../../../public/images/team/yug-mittal.jpg';
 import shailjaPortrait from '../../../public/images/team/shailja-jha.jpg';
@@ -28,23 +35,14 @@ const teamSerif = Playfair_Display({
   display: 'swap',
 });
 
-export const metadata: Metadata = {
-  title: 'Our Team | Leadership & Core Co-Founders | DharaSetu',
+export const metadata: Metadata = createPageMetadata({
+  title: 'Our Team | Leadership & Core Co-Founders',
   description:
     'Meet the founder-led team behind DharaSetu in Bharatpur, Rajasthan: Yug Mittal (Initiator & Founder), Shailja Jha (Managing Director & Core Co-Founder), and Sahil Saini (Co-Founder — Platform & Operations).',
-  alternates: {
-    canonical: 'https://dharasetu.in/team',
-  },
-  openGraph: {
-    title: 'Our Team | Leadership & Core Co-Founders | DharaSetu',
-    description:
-      'A founder-led team connecting farmer workflows, trusted local networks, and accessible agricultural technology from Bharatpur, Rajasthan.',
-    url: 'https://dharasetu.in/team',
-    siteName: 'DharaSetu',
-    locale: 'en_IN',
-    type: 'website',
-  },
-};
+  path: '/team',
+  ogDescription:
+    'A founder-led team connecting farmer workflows, trusted local networks, and accessible agricultural technology from Bharatpur, Rajasthan.',
+});
 
 interface TeamCardProfile {
   id: string;
@@ -145,8 +143,44 @@ function CardCrestIcon({ type }: { type: TeamCardProfile['badgeType'] }) {
 }
 
 export default function TeamPage() {
+  const structuredData = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      buildBreadcrumbSchema([
+        { name: 'Home', path: '/' },
+        { name: 'Our Team', path: '/team' },
+      ]),
+      {
+        '@type': 'ProfilePage',
+        '@id': `${SITE_URL}/team#webpage`,
+        url: `${SITE_URL}/team`,
+        name: 'Our Team | Leadership & Core Co-Founders | DharaSetu',
+        description:
+          'Leadership and co-founders building DharaSetu’s rural digital agriculture access layer in Bharatpur, Rajasthan.',
+        about: { '@id': ORG_ID },
+        mainEntity: TEAM_MEMBERS.map((member) => ({
+          '@type': 'Person',
+          name: member.name,
+          jobTitle: member.designation,
+          description: member.description,
+          image: `${SITE_URL}/images/team/${
+            member.id === 'member-yug'
+              ? 'yug-mittal.jpg'
+              : member.id === 'member-shailja'
+              ? 'shailja-jha.jpg'
+              : 'sahil-saini.jpg'
+          }`,
+          url: `${SITE_URL}/team#${member.id}`,
+          worksFor: { '@id': ORG_ID },
+        })),
+        inLanguage: 'en-IN',
+      },
+    ],
+  };
+
   return (
     <PublicPageChrome defaultModalCategory="Institutional / Ecosystem Inquiry">
+      <JsonLd data={structuredData} />
       <div
         className={`${teamSerif.variable} relative w-full overflow-x-clip`}
         style={{ backgroundColor: '#F7F2E6', color: '#343A35' }}

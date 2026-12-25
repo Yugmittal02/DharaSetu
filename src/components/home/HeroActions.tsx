@@ -1,12 +1,15 @@
 'use client';
 
 import { ArrowRight, Handshake } from 'lucide-react';
+import { usePublicInquiry } from '@/components/public/PublicPageChrome';
 
 interface HeroActionsProps {
   onOpenPartnerModal?: () => void;
 }
 
 export default function HeroActions({ onOpenPartnerModal }: HeroActionsProps) {
+  const inquiryCtx = usePublicInquiry();
+
   const handleExploreClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     const target = document.getElementById('solution');
     if (target) {
@@ -20,6 +23,11 @@ export default function HeroActions({ onOpenPartnerModal }: HeroActionsProps) {
     if (onOpenPartnerModal) {
       e.preventDefault();
       onOpenPartnerModal();
+      return;
+    }
+    if (inquiryCtx) {
+      e.preventDefault();
+      inquiryCtx.openInquiryModal('CSC / VLE Center Operator');
       return;
     }
     const target = document.getElementById('final-cta');

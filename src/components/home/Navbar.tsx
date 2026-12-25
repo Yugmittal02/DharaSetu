@@ -541,6 +541,7 @@ export default function Navbar({ onOpenPartnerModal }: NavbarProps) {
             {/* Secondary Action: Center Login */}
             <Link
               href="/center/login"
+              rel="nofollow"
               className="ds-btn ds-btn-secondary ds-btn-sm hidden sm:inline-flex"
             >
               <LogIn className="h-4 w-4" strokeWidth={1.9} aria-hidden="true" />

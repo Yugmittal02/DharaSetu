@@ -1,5 +1,7 @@
 import Image from 'next/image';
+import Link from 'next/link';
 import {
+  ArrowRight,
   Compass,
   Eye,
   Handshake,
@@ -106,6 +108,21 @@ export default function AboutSection() {
                   institutional partners on a transparent, consent-aware rural
                   infrastructure layer—starting village by village.
                 </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-4 mt-6">
+                <Link href="/about" className="ds-btn ds-btn-secondary ds-btn-sm">
+                  <span>About DharaSetu</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+                <Link
+                  href="/team"
+                  className="inline-flex items-center gap-1.5 text-sm font-bold no-underline hover:underline"
+                  style={{ color: 'var(--ds-forest)' }}
+                >
+                  <span>Meet Our Leadership Team</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
               </div>
             </div>
 

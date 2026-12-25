@@ -162,7 +162,11 @@ export default function Footer({ onOpenPartnerModal }: FooterProps) {
                 )}
               </li>
               <li>
-                <Link href="/center/login" className={FOOTER_LINK_CLASS}>
+                <Link
+                  href="/center/login"
+                  rel="nofollow"
+                  className={FOOTER_LINK_CLASS}
+                >
                   Center Login
                 </Link>
               </li>
@@ -216,6 +220,7 @@ export default function Footer({ onOpenPartnerModal }: FooterProps) {
               <li>
                 <Link
                   href="/admin/login"
+                  rel="nofollow"
                   className="inline-flex min-h-[28px] items-center text-xs no-underline transition-colors text-[rgba(245,243,234,0.56)] hover:text-[#D4A017]"
                 >
                   Admin Portal
@@ -285,6 +290,7 @@ export default function Footer({ onOpenPartnerModal }: FooterProps) {
             </span>
           </div>
           <span
+            lang="hi"
             className="ds-hindi text-xs shrink-0 font-semibold"
             style={{ color: 'var(--ds-gold-light)' }}
           >

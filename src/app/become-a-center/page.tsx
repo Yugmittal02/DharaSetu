@@ -24,25 +24,25 @@ import {
   CenterApplyButton,
 } from '@/components/become-a-center/BecomeCenterChrome';
 import CenterFaqAccordion from '@/components/become-a-center/CenterFaqAccordion';
+import JsonLd from '@/components/seo/JsonLd';
+import { CENTER_FAQS } from '@/data/faqs';
+import {
+  buildBreadcrumbSchema,
+  buildFaqSchema,
+  createPageMetadata,
+  ORG_ID,
+  SITE_URL,
+} from '@/lib/seo';
 import centerDeskPhoto from '../../../public/images/center-assisted-desk.jpg';
 
-export const metadata: Metadata = {
-  title: 'Become a DharaSetu Center | CSC & VLE Rural Access Network',
+export const metadata: Metadata = createPageMetadata({
+  title: 'Become a Center | CSC & VLE Rural Access Network',
   description:
-    'Join DharaSetu as a local village access center in Rajasthan. Assist farmers with structured profiles, receipts, and agricultural service workflows.',
-  alternates: {
-    canonical: 'https://dharasetu.in/become-a-center',
-  },
-  openGraph: {
-    title: 'Become a DharaSetu Center | CSC & VLE Rural Access Network',
-    description:
-      'Operate a local assisted DharaSetu Center with structured farmer onboarding tools, transparent tracking, and local support.',
-    url: 'https://dharasetu.in/become-a-center',
-    siteName: 'DharaSetu',
-    locale: 'en_IN',
-    type: 'website',
-  },
-};
+    'Join DharaSetu as a local village access center in Rajasthan. Assist farmers with structured profiles, receipts, and agricultural service workflows from your CSC or VLE desk.',
+  path: '/become-a-center',
+  ogDescription:
+    'Operate a local assisted DharaSetu Center with structured farmer onboarding tools, transparent tracking, and Bharatpur pilot support.',
+});
 
 const PORTAL_CAPABILITIES = [
   {
@@ -123,8 +123,33 @@ const ONBOARDING_STAGES = [
 ];
 
 export default function BecomeACenterPage() {
+  const structuredData = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      buildBreadcrumbSchema([
+        { name: 'Home', path: '/' },
+        { name: 'Become a Center', path: '/become-a-center' },
+      ]),
+      buildFaqSchema(CENTER_FAQS),
+      {
+        '@type': 'Service',
+        '@id': `${SITE_URL}/become-a-center#service`,
+        name: 'DharaSetu Village Access Center Network',
+        serviceType: 'Assisted Rural Digital Agriculture Center Program',
+        provider: { '@id': ORG_ID },
+        areaServed: {
+          '@type': 'AdministrativeArea',
+          name: 'Bharatpur and Eastern Rajasthan, India',
+        },
+        description:
+          'Onboarding program for CSC/VLE operators and village entrepreneurs to provide free assisted farmer profiling, consent recording, and receipt issuance.',
+      },
+    ],
+  };
+
   return (
     <BecomeCenterChrome>
+      <JsonLd data={structuredData} />
       {/* ====================================================================
           SECTION 01 — BECOME A CENTER HERO
          ==================================================================== */}
@@ -181,6 +206,7 @@ export default function BecomeACenterPage() {
 
                 <Link
                   href="/center/login"
+                  rel="nofollow"
                   className="ds-btn ds-btn-secondary ds-btn-lg"
                 >
                   <LogIn className="h-4 w-4" aria-hidden="true" />
@@ -612,7 +638,11 @@ export default function BecomeACenterPage() {
               </p>
 
               <div className="ds-cta-group">
-                <Link href="/center/login" className="ds-btn ds-btn-gold">
+                <Link
+                  href="/center/login"
+                  rel="nofollow"
+                  className="ds-btn ds-btn-gold"
+                >
                   <LogIn className="h-4 w-4" aria-hidden="true" />
                   <span>Go to Center Login</span>
                 </Link>
@@ -757,6 +787,7 @@ export default function BecomeACenterPage() {
                 </CenterApplyButton>
                 <Link
                   href="/center/login"
+                  rel="nofollow"
                   className="ds-btn ds-btn-ghost-dark ds-btn-lg"
                 >
                   <LogIn className="h-4 w-4" aria-hidden="true" />

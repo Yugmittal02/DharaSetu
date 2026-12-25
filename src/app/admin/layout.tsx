@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { AuthProvider } from "@/lib/context/AuthContext";
+import { NOINDEX_METADATA } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "DharaSetu Admin",
   description: "DharaSetu Admin Dashboard - Manage CSC operators, farmers, and payments",
+  ...NOINDEX_METADATA,
   other: {
     'mobile-web-app-capable': 'yes',
     'apple-mobile-web-app-capable': 'yes',

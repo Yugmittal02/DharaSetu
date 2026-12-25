@@ -18,26 +18,25 @@ import {
   InquiryModalButton,
   PublicPageChrome,
 } from '@/components/public/PublicPageChrome';
+import JsonLd from '@/components/seo/JsonLd';
+import {
+  buildBreadcrumbSchema,
+  createPageMetadata,
+  ORG_ID,
+  SITE_URL,
+} from '@/lib/seo';
 import bharatpurLandscape from '../../../public/images/bharatpur-landscape.jpg';
 import problemFarmPhoto from '../../../public/images/problem-rural-farm.jpg';
 
-export const metadata: Metadata = {
-  title: 'About DharaSetu | Founded by Yug Mittal in Bharatpur',
+export const metadata: Metadata = createPageMetadata({
+  title: 'About DharaSetu | Founded in Bharatpur, Rajasthan',
   description:
-    "Learn about DharaSetu's mission, Bharatpur origin, founder Yug Mittal, and our commitments to free, honest rural agricultural access in Rajasthan.",
-  alternates: {
-    canonical: 'https://dharasetu.in/about',
-  },
-  openGraph: {
-    title: 'About DharaSetu | Founded by Yug Mittal in Bharatpur',
-    description:
-      'One village at a time, starting from Bharatpur, Rajasthan. Zameen Se Samriddhi Tak.',
-    url: 'https://dharasetu.in/about',
-    siteName: 'DharaSetu',
-    locale: 'en_IN',
-    type: 'website',
-  },
-};
+    'Learn about DharaSetu’s mission, Bharatpur origin, founder Yug Mittal, and five operating commitments for free, honest rural agricultural access in Rajasthan.',
+  path: '/about',
+  absoluteTitle: true,
+  ogDescription:
+    'One village at a time, starting from Bharatpur, Rajasthan. Zameen Se Samriddhi Tak.',
+});
 
 const FIVE_COMMITMENTS = [
   {
@@ -73,8 +72,30 @@ const FIVE_COMMITMENTS = [
 ];
 
 export default function AboutPage() {
+  const structuredData = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      buildBreadcrumbSchema([
+        { name: 'Home', path: '/' },
+        { name: 'About', path: '/about' },
+      ]),
+      {
+        '@type': 'AboutPage',
+        '@id': `${SITE_URL}/about#webpage`,
+        url: `${SITE_URL}/about`,
+        name: 'About DharaSetu | Founded in Bharatpur, Rajasthan',
+        description:
+          'Mission, vision, Bharatpur origin story, founder perspective, and five non-negotiable operating commitments of DharaSetu.',
+        about: { '@id': ORG_ID },
+        mainEntity: { '@id': ORG_ID },
+        inLanguage: 'en-IN',
+      },
+    ],
+  };
+
   return (
     <PublicPageChrome defaultModalCategory="Institutional / Ecosystem Inquiry">
+      <JsonLd data={structuredData} />
       {/* ====================================================================
           SECTION 01 — ABOUT HERO
          ==================================================================== */}

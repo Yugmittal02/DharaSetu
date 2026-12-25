@@ -1,7 +1,4 @@
-'use client';
-
-import { useState } from 'react';
-import Navbar from '@/components/home/Navbar';
+import type { Metadata } from 'next';
 import HeroSection from '@/components/home/HeroSection';
 import TrustStripSection from '@/components/home/TrustStripSection';
 import ProblemSection from '@/components/home/ProblemSection';
@@ -15,102 +12,94 @@ import FutureOpportunitiesSection from '@/components/home/FutureOpportunitiesSec
 import AboutSection from '@/components/home/AboutSection';
 import FounderStorySection from '@/components/home/FounderStorySection';
 import FinalCTASection from '@/components/home/FinalCTASection';
-import PartnerModal, {
-  type PartnerModalCategory,
-} from '@/components/home/PartnerModal';
-import Footer from '@/components/home/Footer';
+import { PublicPageChrome } from '@/components/public/PublicPageChrome';
+import JsonLd from '@/components/seo/JsonLd';
+import {
+  buildOrganizationSchema,
+  buildWebsiteSchema,
+  createPageMetadata,
+  ORG_ID,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_URL,
+  WEBSITE_ID,
+} from '@/lib/seo';
+
+export const metadata: Metadata = createPageMetadata({
+  title: 'DharaSetu | Digital Agriculture & Rural Access in Bharatpur, Rajasthan',
+  description: SITE_DESCRIPTION,
+  path: '/',
+  absoluteTitle: true,
+  ogDescription:
+    'Consent-aware, assisted last-mile digital agriculture access layer starting from Bharatpur, Rajasthan. Free for farmers.',
+});
 
 export default function HomePage() {
-  const [partnerModalOpen, setPartnerModalOpen] = useState(false);
-  const [partnerCategory, setPartnerCategory] =
-    useState<PartnerModalCategory>('CSC / VLE Center Operator');
-
-  const openPartnerModal = (category?: PartnerModalCategory) => {
-    if (category) {
-      setPartnerCategory(category);
-    }
-    setPartnerModalOpen(true);
-  };
-
-  const jsonLd = {
+  const structuredData = {
     '@context': 'https://schema.org',
-    '@type': 'SoftwareApplication',
-    name: 'DharaSetu',
-    applicationCategory: 'BusinessApplication / Agriculture',
-    operatingSystem: 'Web, Android (PWA)',
-    description:
-      'Offline-first, consent-driven last-mile access and verification platform for digital agriculture ecosystems in Rajasthan.',
-    author: {
-      '@type': 'Person',
-      name: 'Yug Mittal',
-    },
-    areaServed: {
-      '@type': 'Place',
-      name: 'Bharatpur, Rajasthan, India',
-    },
-    offers: {
-      '@type': 'Offer',
-      price: '0',
-      priceCurrency: 'INR',
-    },
+    '@graph': [
+      buildOrganizationSchema(),
+      buildWebsiteSchema(),
+      {
+        '@type': 'WebPage',
+        '@id': `${SITE_URL}/#webpage`,
+        url: SITE_URL,
+        name: 'DharaSetu | Digital Agriculture & Rural Access in Bharatpur, Rajasthan',
+        description: SITE_DESCRIPTION,
+        isPartOf: { '@id': WEBSITE_ID },
+        about: { '@id': ORG_ID },
+        inLanguage: 'en-IN',
+      },
+      {
+        '@type': 'SoftwareApplication',
+        '@id': `${SITE_URL}/#platform`,
+        name: SITE_NAME,
+        applicationCategory: 'BusinessApplication',
+        applicationSubCategory: 'Agriculture',
+        operatingSystem: 'Web',
+        url: SITE_URL,
+        description:
+          'Assisted, consent-aware last-mile digital agriculture access and farmer profile platform starting in Bharatpur, Rajasthan.',
+        provider: { '@id': ORG_ID },
+        author: {
+          '@type': 'Person',
+          name: 'Yug Mittal',
+          url: `${SITE_URL}/team#member-yug`,
+        },
+        areaServed: {
+          '@type': 'AdministrativeArea',
+          name: 'Bharatpur, Rajasthan, India',
+        },
+        offers: {
+          '@type': 'Offer',
+          price: '0',
+          priceCurrency: 'INR',
+          description: 'Free farmer access and assisted profile onboarding.',
+        },
+      },
+    ],
   };
 
   return (
-    <div style={{ background: '#FFFFFF', minHeight: '100vh', width: '100%' }}>
-      {/* Structured Data Schema */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+    <PublicPageChrome defaultModalCategory="CSC / VLE Center Operator">
+      <JsonLd data={structuredData} />
 
-      {/* Phase 4: Sticky Header & Navbar */}
-      <Navbar
-        onOpenPartnerModal={() =>
-          openPartnerModal('FPO / Farmer Cooperative')
-        }
-      />
+      <HeroSection />
 
-      {/* Main Sections */}
-      <main id="main-content">
-        {/* Phase 5: Editorial Hero */}
-        <HeroSection
-          onOpenPartnerModal={() =>
-            openPartnerModal('CSC / VLE Center Operator')
-          }
-        />
+      <TrustStripSection />
+      <ProblemSection />
+      <SolutionBridge />
+      <CoreServicesSection />
+      <HowItWorksSection />
 
-        {/* Phase 6: Core Storytelling Sections */}
-        <TrustStripSection />
-        <ProblemSection />
-        <SolutionBridge />
-        <CoreServicesSection />
-        <HowItWorksSection />
+      <TrustGovernanceSection />
+      <EcosystemSection />
+      <BharatpurPilotSection />
+      <FutureOpportunitiesSection />
 
-        {/* Phase 7: Trust, Ecosystem & Bharatpur Pilot */}
-        <TrustGovernanceSection />
-        <EcosystemSection
-          onOpenPartnerModal={() =>
-            openPartnerModal('FPO / Farmer Cooperative')
-          }
-        />
-        <BharatpurPilotSection />
-        <FutureOpportunitiesSection />
-
-        {/* Phase 8: About, Founder Story & Final Conversion */}
-        <AboutSection />
-        <FounderStorySection />
-        <FinalCTASection onOpenPartnerModal={openPartnerModal} />
-      </main>
-
-      {/* Phase 8: Footer */}
-      <Footer onOpenPartnerModal={openPartnerModal} />
-
-      {/* Institutional & Center Inquiry Modal */}
-      <PartnerModal
-        isOpen={partnerModalOpen}
-        onClose={() => setPartnerModalOpen(false)}
-        defaultCategory={partnerCategory}
-      />
-    </div>
+      <AboutSection />
+      <FounderStorySection />
+      <FinalCTASection />
+    </PublicPageChrome>
   );
 }

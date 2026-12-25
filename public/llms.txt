@@ -1,0 +1,33 @@
+# DharaSetu (धारासेतु) — Zameen Se Samriddhi Tak
+
+> Rural-First Digital Agriculture Access & Coordination Layer — Founded in Bharatpur, Rajasthan, India.
+
+DharaSetu is an independent AgriTech platform designed to connect farmers in rural Rajasthan with structured Kisan profiles, assisted local village centers (CSC/VLE desks), FPO coordination, and future partner-facilitated agricultural services.
+
+## Core Facts & Truthfulness Standard
+- **Headquarters / Pilot Origin**: Bharatpur, Rajasthan, India
+- **Founder**: Yug Mittal (Initiator & Founder)
+- **Core Leadership**: Shailja Jha (Managing Director & Core Co-Founder), Sahil Saini (Co-Founder — Platform & Operations)
+- **Helpline**: +91 8619152422
+- **Domain**: https://www.dharasetu.in
+- **Farmer Access**: Free for farmers (no registration charges).
+- **Important Boundaries**:
+  - DharaSetu is an independent AgriTech platform, NOT a government portal.
+  - A DharaSetu Kisan ID is an internal platform reference identifier, NOT a government-issued Farmer ID.
+  - DharaSetu does NOT sell agricultural products, lend money directly, or hold farmer funds.
+  - DharaSetu currently has NO live API connection to government AgriStack, Apna Khata, DLRMP, or statutory Aadhaar OTP services.
+  - Pilot target of 10,000 farmers in Bharatpur is an onboarding objective, not an achieved count.
+
+## What Is LIVE vs. In Development / Planned
+- **LIVE**: Assisted 6-step farmer onboarding at local centers, duplicate prevention, consent acknowledgement recording, masked Aadhaar display storage, admin verification review queues, printable reference receipts, role-scoped XLSX reporting, operator PIN login, and wallet/commission ledger.
+- **IN DEVELOPMENT**: Multi-village FPO demand cluster dashboards, encrypted offline local draft queueing, and background sync for low-connectivity villages.
+- **PLANNED**: Self-service farmer consent dashboard, automated scheme/advisory alerts, weather/mandi notifications, and external institutional facilitation (KCC, warehouse receipt finance, PMFBY insurance, buyer linkages).
+
+## Public Pages
+- [Home](https://www.dharasetu.in/): Overview of DharaSetu's rural access layer, Bharatpur pilot roadmap, and operating commitments.
+- [Farmer Services](https://www.dharasetu.in/farmer-services): How assisted farmer profiles, Kisan IDs, verification workflows, and free local center assistance work, plus 10 plain-language FAQs.
+- [Become a Center](https://www.dharasetu.in/become-a-center): Guide for CSC/VLE operators and village entrepreneurs to apply as an assisted DharaSetu Center.
+- [FPO & Institutional Partnerships](https://www.dharasetu.in/partnerships): Collaboration pathways for FPOs, cooperatives, AgriTech teams, and financial/insurance institutions.
+- [Platform & Data Governance](https://www.dharasetu.in/platform): 4-layer architecture overview, privacy/consent controls, masking practices, and live-vs-roadmap status matrix.
+- [About DharaSetu](https://www.dharasetu.in/about): Mission, vision, Bharatpur origin story, founder note, and five operating commitments.
+- [Our Team](https://www.dharasetu.in/team): Leadership profiles of Yug Mittal, Shailja Jha, and Sahil Saini.

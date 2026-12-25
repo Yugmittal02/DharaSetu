@@ -22,24 +22,24 @@ import {
 } from '@/components/public/PublicPageChrome';
 import ConsentFlowPreview from '@/components/platform/ConsentFlowPreview';
 import PlatformFaqAccordion from '@/components/platform/PlatformFaqAccordion';
+import JsonLd from '@/components/seo/JsonLd';
+import { PLATFORM_FAQS } from '@/data/faqs';
+import {
+  buildBreadcrumbSchema,
+  buildFaqSchema,
+  createPageMetadata,
+  ORG_ID,
+  SITE_URL,
+} from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Platform & Data Governance | Rural AgriTech Architecture | DharaSetu',
+export const metadata: Metadata = createPageMetadata({
+  title: 'Platform Architecture & Data Governance',
   description:
-    "Explore DharaSetu's 4-layer rural architecture, consent-aware farmer data governance, security practices, and honest engineering status in Rajasthan.",
-  alternates: {
-    canonical: 'https://dharasetu.in/platform',
-  },
-  openGraph: {
-    title: 'Platform & Data Governance | DharaSetu',
-    description:
-      'Transparent breakdown of live workflows, privacy safeguards, and planned interoperability architecture.',
-    url: 'https://dharasetu.in/platform',
-    siteName: 'DharaSetu',
-    locale: 'en_IN',
-    type: 'website',
-  },
-};
+    'Explore DharaSetu’s 4-layer rural architecture, consent-aware farmer data governance, masking safeguards, and honest live-versus-roadmap status in Rajasthan.',
+  path: '/platform',
+  ogDescription:
+    'Transparent breakdown of DharaSetu’s live workflows, privacy safeguards, and planned digital agriculture interoperability architecture.',
+});
 
 const ARCHITECTURE_LAYERS = [
   {
@@ -101,8 +101,30 @@ const ARCHITECTURE_LAYERS = [
 ];
 
 export default function PlatformPage() {
+  const structuredData = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      buildBreadcrumbSchema([
+        { name: 'Home', path: '/' },
+        { name: 'Platform & Data Governance', path: '/platform' },
+      ]),
+      buildFaqSchema(PLATFORM_FAQS),
+      {
+        '@type': 'WebPage',
+        '@id': `${SITE_URL}/platform#webpage`,
+        url: `${SITE_URL}/platform`,
+        name: 'Platform Architecture & Data Governance | DharaSetu',
+        description:
+          '4-layer rural AgriTech architecture, role-scoped data protection, masked sensitive identifiers, and honest live vs. planned status.',
+        about: { '@id': ORG_ID },
+        inLanguage: 'en-IN',
+      },
+    ],
+  };
+
   return (
     <PublicPageChrome defaultModalCategory="AgriTech Partner">
+      <JsonLd data={structuredData} />
       {/* ====================================================================
           SECTION 01 — PLATFORM HERO
          ==================================================================== */}

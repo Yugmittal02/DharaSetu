@@ -25,26 +25,26 @@ import {
   PublicPageChrome,
 } from '@/components/public/PublicPageChrome';
 import PartnerFaqAccordion from '@/components/partnerships/PartnerFaqAccordion';
+import JsonLd from '@/components/seo/JsonLd';
+import { PARTNER_FAQS } from '@/data/faqs';
+import {
+  buildBreadcrumbSchema,
+  buildFaqSchema,
+  createPageMetadata,
+  ORG_ID,
+  SITE_URL,
+} from '@/lib/seo';
 import fpoMeetingPhoto from '../../../public/images/fpo-collaboration.jpg';
 import bharatpurLandscape from '../../../public/images/bharatpur-landscape.jpg';
 
-export const metadata: Metadata = {
-  title: 'FPO & Institutional Partnerships | DharaSetu',
+export const metadata: Metadata = createPageMetadata({
+  title: 'FPO & Institutional Rural Agri Partnerships',
   description:
     'Collaborate with DharaSetu on FPO farmer member profiling, seasonal input demand capture, and compliant rural service facilitation starting in Bharatpur, Rajasthan.',
-  alternates: {
-    canonical: 'https://dharasetu.in/partnerships',
-  },
-  openGraph: {
-    title: 'FPO & Institutional Partnerships | DharaSetu',
-    description:
-      'Partner with a structured, consent-aware rural access network for FPO coordination and agricultural facilitation.',
-    url: 'https://dharasetu.in/partnerships',
-    siteName: 'DharaSetu',
-    locale: 'en_IN',
-    type: 'website',
-  },
-};
+  path: '/partnerships',
+  ogDescription:
+    'Partner with a structured, consent-aware rural access network for FPO coordination and agricultural facilitation in Rajasthan.',
+});
 
 const READINESS_MATRIX = [
   {
@@ -101,8 +101,30 @@ const PILOT_STAGES = [
 ];
 
 export default function PartnershipsPage() {
+  const structuredData = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      buildBreadcrumbSchema([
+        { name: 'Home', path: '/' },
+        { name: 'Partnerships', path: '/partnerships' },
+      ]),
+      buildFaqSchema(PARTNER_FAQS),
+      {
+        '@type': 'WebPage',
+        '@id': `${SITE_URL}/partnerships#webpage`,
+        url: `${SITE_URL}/partnerships`,
+        name: 'FPO & Institutional Rural Agri Partnerships | DharaSetu',
+        description:
+          'Collaboration pathways for Farmer Producer Organizations (FPOs), cooperatives, AgriTech teams, and institutional partners in Bharatpur, Rajasthan.',
+        about: { '@id': ORG_ID },
+        inLanguage: 'en-IN',
+      },
+    ],
+  };
+
   return (
     <PublicPageChrome defaultModalCategory="FPO / Farmer Cooperative">
+      <JsonLd data={structuredData} />
       {/* ====================================================================
           SECTION 01 — PARTNERSHIPS HERO
          ==================================================================== */}
